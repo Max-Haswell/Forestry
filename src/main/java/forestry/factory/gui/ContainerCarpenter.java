@@ -1,0 +1,89 @@
+/*******************************************************************************
+ * Copyright (c) 2011-2014 SirSengir.
+ * All rights reserved. This program and the accompanying materials
+ * are made available under the terms of the GNU Lesser Public License v3
+ * which accompanies this distribution, and is available at
+ * http://www.gnu.org/licenses/lgpl-3.0.txt
+ *
+ * Various Contributors including, but not limited to:
+ * SirSengir (original work), CovertJaguar, Player, Binnie, MysteriousAges
+ ******************************************************************************/
+package forestry.factory.gui;
+
+import com.gamerforea.forestry.SlotNoFMP;
+import forestry.core.gui.ContainerLiquidTanks;
+import forestry.core.gui.IContainerCrafting;
+import forestry.core.gui.slots.SlotCraftMatrix;
+import forestry.core.gui.slots.SlotFiltered;
+import forestry.core.gui.slots.SlotLocked;
+import forestry.core.gui.slots.SlotOutput;
+import forestry.core.network.packets.PacketItemStackDisplay;
+import forestry.factory.inventory.InventoryCarpenter;
+import forestry.factory.tiles.TileCarpenter;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.IInventory;
+import net.minecraft.item.ItemStack;
+
+public class ContainerCarpenter extends ContainerLiquidTanks<TileCarpenter> implements IContainerCrafting
+{
+
+	public ContainerCarpenter(InventoryPlayer inventoryplayer, TileCarpenter tile)
+	{
+		super(tile, inventoryplayer, 8, 136);
+
+		// Internal inventory
+		for (int i = 0; i < 2; i++)
+		{
+			for (int k = 0; k < 9; k++)
+			{
+				// TODO gamerforEA replace Slot to SlotNoFMP
+				this.addSlotToContainer(new SlotNoFMP(tile, InventoryCarpenter.SLOT_INVENTORY_1 + k + i * 9, 8 + k * 18, 90 + i * 18));
+			}
+		}
+
+		// Liquid Input
+		this.addSlotToContainer(new SlotFiltered(tile, InventoryCarpenter.SLOT_CAN_INPUT, 120, 20));
+		// Boxes
+		this.addSlotToContainer(new SlotFiltered(tile, InventoryCarpenter.SLOT_BOX, 83, 20));
+		// Product
+		this.addSlotToContainer(new SlotOutput(tile, InventoryCarpenter.SLOT_PRODUCT, 120, 56));
+
+		// Craft Preview display
+		this.addSlotToContainer(new SlotLocked(tile.getCraftPreviewInventory(), 0, 80, 51));
+
+		// Crafting matrix
+		for (int l = 0; l < 3; l++)
+		{
+			for (int k1 = 0; k1 < 3; k1++)
+			{
+				this.addSlotToContainer(new SlotCraftMatrix(this, tile.getCraftingInventory(), k1 + l * 3, 10 + k1 * 18, 20 + l * 18));
+			}
+		}
+	}
+
+	@Override
+	public void onCraftMatrixChanged(IInventory iinventory, int slot)
+	{
+		this.tile.checkRecipe();
+	}
+
+	private ItemStack oldCraftPreview;
+
+	@Override
+	public void detectAndSendChanges()
+	{
+		super.detectAndSendChanges();
+
+		IInventory craftPreviewInventory = this.tile.getCraftPreviewInventory();
+
+		ItemStack newCraftPreview = craftPreviewInventory.getStackInSlot(0);
+		if (!ItemStack.areItemStacksEqual(this.oldCraftPreview, newCraftPreview))
+		{
+			this.oldCraftPreview = newCraftPreview;
+
+			PacketItemStackDisplay packet = new PacketItemStackDisplay(this.tile, newCraftPreview);
+			this.sendPacketToCrafters(packet);
+		}
+	}
+
+}

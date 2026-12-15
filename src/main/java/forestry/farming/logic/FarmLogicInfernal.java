@@ -1,0 +1,134 @@
+/*******************************************************************************
+ * Copyright (c) 2011-2014 SirSengir.
+ * All rights reserved. This program and the accompanying materials
+ * are made available under the terms of the GNU Lesser Public License v3
+ * which accompanies this distribution, and is available at
+ * http://www.gnu.org/licenses/lgpl-3.0.txt
+ *
+ * Various Contributors including, but not limited to:
+ * SirSengir (original work), CovertJaguar, Player, Binnie, MysteriousAges
+ ******************************************************************************/
+package forestry.farming.logic;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+import forestry.api.farming.*;
+import forestry.core.utils.BlockUtil;
+import forestry.core.utils.vect.Vect;
+import forestry.core.utils.vect.VectUtil;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
+import net.minecraft.world.World;
+
+import java.util.Collection;
+import java.util.Stack;
+
+public class FarmLogicInfernal extends FarmLogicHomogeneous
+{
+
+	public FarmLogicInfernal(IFarmHousing housing)
+	{
+		super(housing, new ItemStack(Blocks.soul_sand), new ItemStack(Blocks.soul_sand), Farmables.farmables.get("farmInfernal"));
+	}
+
+	@Override
+	public String getName()
+	{
+		return "Managed Infernal Farm";
+	}
+
+	@Override
+	@SideOnly(Side.CLIENT)
+	public IIcon getIcon()
+	{
+		return Items.nether_wart.getIconFromDamage(0);
+	}
+
+	@Override
+	public int getFertilizerConsumption()
+	{
+		return 20;
+	}
+
+	@Override
+	public int getWaterConsumption(float hydrationModifier)
+	{
+		return 0;
+	}
+
+	@Override
+	public Collection<ItemStack> collect()
+	{
+		return null;
+	}
+
+	@Override
+	public Collection<ICrop> harvest(int x, int y, int z, FarmDirection direction, int extent)
+	{
+		World world = this.getWorld();
+
+		Stack<ICrop> crops = new Stack<>();
+		for (int i = 0; i < extent; i++)
+		{
+			Vect position = this.translateWithOffset(x, y + 1, z, direction, i);
+
+			// TODO gamerforEA code start
+			if (!VectUtil.blockExists(world, position))
+				break;
+			// TODO gamerforEA code end
+
+			for (IFarmable farmable : this.germlings)
+			{
+				ICrop crop = farmable.getCropAt(world, position.x, position.y, position.z);
+				if (crop != null)
+					crops.push(crop);
+			}
+
+		}
+		return crops;
+
+	}
+
+	@Override
+	protected boolean maintainGermlings(int x, int y, int z, FarmDirection direction, int extent)
+	{
+		World world = this.getWorld();
+
+		for (int i = 0; i < extent; i++)
+		{
+			Vect position = this.translateWithOffset(x, y, z, direction, i);
+
+			// TODO gamerforEA code start
+			if (!VectUtil.blockExists(world, position))
+				break;
+			// TODO gamerforEA code end
+
+			if (!VectUtil.isAirBlock(world, position) && !BlockUtil.isReplaceableBlock(world, position.x, position.y, position.z))
+				continue;
+
+			ItemStack below = VectUtil.getAsItemStack(world, position.add(0, -1, 0));
+			if (!this.isAcceptedSoil(below))
+				continue;
+
+			return this.trySetCrop(position);
+		}
+
+		return false;
+	}
+
+	private boolean trySetCrop(Vect position)
+	{
+		World world = this.getWorld();
+
+		for (IFarmable candidate : this.germlings)
+		{
+			if (this.housing.plantGermling(candidate, world, position.x, position.y, position.z))
+				return true;
+		}
+
+		return false;
+	}
+
+}
