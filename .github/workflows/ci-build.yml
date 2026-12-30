@@ -62,8 +62,26 @@ jobs:
       - name: Compile test sources
         run: ./gradlew --build-cache --stacktrace compileTestJava
 
-      - name: Run tests
-        run: ./gradlew --build-cache --stacktrace test
+      - name: Run MathUtilTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.utils.MathUtilTest"
+
+      - name: Run ColourUtilTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.utils.ColourUtilTest"
+
+      - name: Run DayMonthTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.utils.DayMonthTest"
+
+      - name: Run FontColourTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.render.FontColourTest"
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            build/test-results/**
+            build/reports/tests/**
 
       - name: Spotless check
         run: ./gradlew --build-cache --stacktrace spotlessCheck
