@@ -169,10 +169,15 @@ public class ItemInventorySolderingIron extends ItemInventory implements IErrorS
 
         ItemStack blankCircuitBoard = getStackInSlot(blankSlot);
 
-        if (blankCircuitBoard == null) {
-            errorStates.add(EnumErrorCode.NO_CIRCUIT_BOARD);
-        } else if (blankCircuitBoard.getItemDamage() < 0
-                || blankCircuitBoard.getItemDamage() >= EnumCircuitBoardType.VALUES.length) {
+        boolean hasValidBoard = blankCircuitBoard != null;
+        if (hasValidBoard && blankCircuitBoard.getItemDamage() < 0) {
+            hasValidBoard = false;
+        }
+        if (hasValidBoard && blankCircuitBoard.getItemDamage() >= EnumCircuitBoardType.VALUES.length) {
+            hasValidBoard = false;
+        }
+
+        if (!hasValidBoard) {
             errorStates.add(EnumErrorCode.NO_CIRCUIT_BOARD);
         } else {
             EnumCircuitBoardType type = EnumCircuitBoardType.VALUES[blankCircuitBoard.getItemDamage()];
