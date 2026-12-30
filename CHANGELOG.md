@@ -8,6 +8,26 @@ kept for reference only.
 
 ## [Unreleased]
 
+## [v3] - 2026-12-30
+
+Второй аудит всего кода: защита от крашей при битых данных (сеть, NBT, урон предметов, слоты пакетов).
+
+### Added
+
+- Регрессионные тесты на новые защиты от внедиапазонных ординалов: `EnumAccessTest`, `FarmDirectionTest`, `EnumBeeTypeTest`, `DataInputStreamForestryTest`.
+
+### Fixed
+
+- `DataInputStreamForestry.readEnum` индексировал enum-массив байтом/вар-интом из пакета без проверки — битый или злонамеренный пакет ронял получателя. Внедиапазонный ординал теперь заменяется первым значением enum.
+- `EnumAccess.fromOrdinal`, `FarmDirection.fromOrdinal`, `EnumBeeType.fromOrdinal` индексировали `VALUES` без проверки (достижимо через NBT в `AccessHandler` и через сетевой слот в `CircuitFarmLogic`). Теперь фолбэки `SHARED`/`NORTH`/`NONE`.
+- NBT-ординалы без проверки диапазона: ориентация `TileForestry`, тип древесины `TileWood` (NBT и сеть), статус `EscritoireGame` и состояние токенов `EscritoireGameToken`, тип в `ItemResearchNote` и `CircuitBoard`. Битый или отредактированный NBT ронял загрузку мира/предмета — теперь значения по умолчанию.
+- `EscritoireGameBoard.getToken` проверял только верхнюю границу: отрицательный индекс из GUI-пакета (`-2`, `-3`, …) вызывал `IndexOutOfBoundsException`.
+- Индексация по урону предмета (достижимо через `/give` с произвольным damage): иконка `ItemFruit.getIconFromDamage` и `ItemInventorySolderingIron.getErrorStates` (эта ветка ранее не проверялась, в отличие от `updateInventory`).
+- Слоты из сетевых пакетов без проверки: `ContainerSocketedHelper` (клики чипсетом/паяльником) передавал произвольный слот в тайл; `TankManager.getTank` индексировал список танков без проверки, а `processTankUpdate` имел off-by-one (`>` вместо `>=`). Добавлены проверка на null танка в обработчике пипетки и проверка отрицательного `data` в `ItemBackpack`.
+- `PluginHarvestCraft` сравнивал имена культур через `==` (работало только из-за интернирования строк) — заменено на `equals`.
+- Генетика: `BeekeepingMode` падал на нулевой фертильности (`nextInt(0)`, возможна у аддон-специй), `AlleleEffectFertile`/`AlleleEffectFungification` — на нулевом или отрицательном радиусе области поиска.
+- `TreeHelper.getMemberStack` индексировал `EnumGermlingType.VALUES[type]` без проверки — теперь валидируется и даёт ту же осмысленную ошибку, что и default-ветка switch.
+
 ## [v1.1] - 2026-12-30
 
 Аудит всего кода и исправления найденных дефектов (PR #1).
