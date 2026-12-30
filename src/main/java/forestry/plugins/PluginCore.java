@@ -17,6 +17,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.RecipeSorter;
 
 import cpw.mods.fml.common.IFuelHandler;
 import forestry.api.circuits.ChipsetManager;
@@ -52,6 +53,7 @@ import forestry.core.network.IPacketRegistry;
 import forestry.core.network.PacketRegistryCore;
 import forestry.core.proxy.Proxies;
 import forestry.core.recipes.RecipeUtil;
+import forestry.core.recipes.ShapedRecipeCustom;
 import forestry.core.tiles.MachineDefinition;
 import forestry.core.utils.ClimateUtil;
 import forestry.core.utils.ForestryModEnvWarningCallable;
@@ -118,6 +120,12 @@ public class PluginCore extends ForestryPlugin {
         ForestryModEnvWarningCallable.register();
 
         AlleleHelper.instance.init();
+
+        RecipeSorter.register(
+                "forestry:shapedcustom",
+                ShapedRecipeCustom.class,
+                RecipeSorter.Category.SHAPED,
+                "before:minecraft:shaped");
     }
 
     @Override
