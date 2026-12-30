@@ -178,6 +178,9 @@ public class BlockFarm extends BlockStructure {
 
     @SideOnly(Side.CLIENT)
     public static IIcon getOverlayTextureForBlock(int side, int metadata) {
+        if (metadata < 0 || metadata >= BlockFarmType.VALUES.length) {
+            metadata = 0;
+        }
         BlockFarmType type = BlockFarmType.VALUES[metadata];
         return EnumFarmBlockTexture.getIcon(type, side);
     }

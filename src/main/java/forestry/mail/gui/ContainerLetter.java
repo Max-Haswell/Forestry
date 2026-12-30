@@ -170,8 +170,17 @@ public class ContainerLetter extends ContainerItemInventory<ItemInventoryLetter>
     }
 
     public void handleSetText(PacketString packet) {
+        ILetter letter = getLetter();
+        if (letter == null) {
+            return;
+        }
         String text = packet.getString();
-        getLetter().setText(text);
+        // GuiLetter limits its text field to 128 characters; enforce the same
+        // limit server-side so crafted packets cannot store oversized texts.
+        if (text.length() > 128) {
+            text = text.substring(0, 128);
+        }
+        letter.setText(text);
     }
 
     /* Managing Trade info */

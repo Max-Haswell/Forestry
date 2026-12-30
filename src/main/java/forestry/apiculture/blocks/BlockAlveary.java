@@ -174,6 +174,10 @@ public class BlockAlveary extends BlockStructure {
             return icons[BOTTOM];
         }
 
+        if (metadata < 0 || metadata >= Type.VALUES.length) {
+            return icons[PLAIN];
+        }
+
         Type type = Type.VALUES[metadata];
 
         switch (type) {
