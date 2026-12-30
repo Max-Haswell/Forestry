@@ -36,6 +36,10 @@ public class ContainerSocketedHelper<T extends TileEntity & ISocketable> impleme
 
     @Override
     public void handleChipsetClickServer(int slot, EntityPlayerMP player, ItemStack itemstack) {
+        if (slot < 0 || slot >= tile.getSocketCount()) {
+            return;
+        }
+
         if (tile.getSocket(slot) != null) {
             return;
         }
@@ -79,6 +83,10 @@ public class ContainerSocketedHelper<T extends TileEntity & ISocketable> impleme
 
     @Override
     public void handleSolderingIronClickServer(int slot, EntityPlayerMP player, ItemStack itemstack) {
+        if (slot < 0 || slot >= tile.getSocketCount()) {
+            return;
+        }
+
         ItemStack socket = tile.getSocket(slot);
         if (socket == null) {
             return;

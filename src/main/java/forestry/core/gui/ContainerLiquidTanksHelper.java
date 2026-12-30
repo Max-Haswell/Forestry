@@ -53,6 +53,9 @@ public class ContainerLiquidTanksHelper<T extends TileEntity & ILiquidTankTile> 
 
         IToolPipette pipette = (IToolPipette) held;
         IFluidTank tank = tile.getTankManager().getTank(slot);
+        if (tank == null) {
+            return;
+        }
         int liquidAmount = tank.getFluidAmount();
 
         if (pipette.canPipette(itemstack) && liquidAmount > 0) {

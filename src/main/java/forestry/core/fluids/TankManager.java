@@ -188,7 +188,7 @@ public class TankManager implements ITankManager, ITankUpdateHandler, IStreamabl
 
     @Override
     public void processTankUpdate(int tankIndex, FluidStack contents) {
-        if (tankIndex < 0 || tankIndex > tanks.size()) {
+        if (tankIndex < 0 || tankIndex >= tanks.size()) {
             return;
         }
         StandardTank tank = tanks.get(tankIndex);
@@ -197,6 +197,9 @@ public class TankManager implements ITankManager, ITankUpdateHandler, IStreamabl
 
     @Override
     public IFluidTank getTank(int tankIndex) {
+        if (tankIndex < 0 || tankIndex >= tanks.size()) {
+            return null;
+        }
         return tanks.get(tankIndex);
     }
 

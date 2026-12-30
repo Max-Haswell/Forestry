@@ -326,7 +326,7 @@ public class ItemBackpack extends ItemWithGui implements ActivatableFromInventor
 
     @Override
     public Object getGui(EntityPlayer player, ItemStack heldItem, int data, ItemLocation loc) {
-        if (data >= EnumBackpackType.values().length) {
+        if (data < 0 || data >= EnumBackpackType.values().length) {
             return null;
         }
         EnumBackpackType type = EnumBackpackType.values()[data];
@@ -342,7 +342,7 @@ public class ItemBackpack extends ItemWithGui implements ActivatableFromInventor
 
     @Override
     public Object getContainer(EntityPlayer player, ItemStack heldItem, int data, ItemLocation loc) {
-        if (data >= EnumBackpackType.values().length) {
+        if (data < 0 || data >= EnumBackpackType.values().length) {
             return null;
         }
         EnumBackpackType type = EnumBackpackType.values()[data];

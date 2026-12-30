@@ -97,6 +97,9 @@ public class ItemFruit extends ItemForestryFood {
     @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIconFromDamage(int meta) {
+        if (meta < 0 || meta >= EnumFruit.VALUES.length) {
+            meta = 0;
+        }
         return EnumFruit.VALUES[meta].getIcon();
     }
 

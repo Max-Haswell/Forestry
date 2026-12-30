@@ -171,6 +171,9 @@ public class ItemInventorySolderingIron extends ItemInventory implements IErrorS
 
         if (blankCircuitBoard == null) {
             errorStates.add(EnumErrorCode.NO_CIRCUIT_BOARD);
+        } else if (blankCircuitBoard.getItemDamage() < 0
+                || blankCircuitBoard.getItemDamage() >= EnumCircuitBoardType.VALUES.length) {
+            errorStates.add(EnumErrorCode.NO_CIRCUIT_BOARD);
         } else {
             EnumCircuitBoardType type = EnumCircuitBoardType.VALUES[blankCircuitBoard.getItemDamage()];
 

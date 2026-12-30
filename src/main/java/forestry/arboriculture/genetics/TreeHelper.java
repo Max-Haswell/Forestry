@@ -163,6 +163,10 @@ public class TreeHelper extends SpeciesRoot implements ITreeRoot {
             return null;
         }
 
+        if (type < 0 || type >= EnumGermlingType.VALUES.length) {
+            throw new RuntimeException("Cannot instantiate a tree of type " + type);
+        }
+
         Item germlingItem;
         switch (EnumGermlingType.VALUES[type]) {
             case SAPLING:

@@ -71,7 +71,12 @@ public class CircuitBoard<T> implements ICircuitBoard {
     @Override
     public void readFromNBT(NBTTagCompound nbttagcompound) {
 
-        type = EnumCircuitBoardType.VALUES[nbttagcompound.getShort("T")];
+        short typeOrdinal = nbttagcompound.getShort("T");
+        if (typeOrdinal >= 0 && typeOrdinal < EnumCircuitBoardType.VALUES.length) {
+            type = EnumCircuitBoardType.VALUES[typeOrdinal];
+        } else {
+            type = EnumCircuitBoardType.BASIC;
+        }
 
         // Layout
         if (nbttagcompound.hasKey("LY")) {
