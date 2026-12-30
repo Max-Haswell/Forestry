@@ -3,3 +3,10 @@
 plugins {
     id 'com.gtnewhorizons.gtnhconvention'
 }
+
+test {
+    useJUnitPlatform()
+    testLogging {
+        events "passed", "skipped", "failed"
+    }
+}

@@ -268,7 +268,6 @@ public abstract class SlotUtil {
     private static boolean shiftToMachineInventory(List<Slot> inventorySlots, ItemStack stackToShift, int numSlots,
             boolean mergeOnly) {
         for (int machineIndex = playerInventorySize; machineIndex < numSlots; machineIndex++) {
-            // System.out.println("SlotUtil::shiftToMachineinventory");
             Slot slot = (Slot) inventorySlots.get(machineIndex);
             if (mergeOnly && slot.getStack() == null) {
                 continue;

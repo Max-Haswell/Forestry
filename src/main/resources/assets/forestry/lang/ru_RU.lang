@@ -74,6 +74,7 @@ for.circuit.layout.farms.manual.name=Ручная ферма
 for.circuit.layout.farms.manual.usage=Ручные фермы
 
 for.circuit.layout.machine.upgrade.name=Улучшение механизма
+for.circuit.layout.machine.upgrade.usage=Машины с сокетами
 #Figure out for.circuit.layout.machine.upgrade.usage=Socketed Machines
 
 for.flowers.cacti=Кактусы
@@ -93,6 +94,7 @@ fluid.for.honey=Мёд
 fluid.ice=Молотый лёд
 fluid.juice=Фруктовый сок
 fluid.short.mead=Питный мёд
+fluid.mead=Мёд
 fluid.milk=Молоко
 fluid.seedoil=Растительное масло
 tile.forestry.fluid.bioethanol.name=Этанол
@@ -102,6 +104,7 @@ tile.forestry.fluid.for.honey.name=Мёд
 tile.forestry.fluid.ice.name=Молотый лёд
 tile.forestry.fluid.juice.name=Фруктовый сок
 tile.forestry.fluid.short.mead.name=Питный мёд
+tile.forestry.fluid.mead.name=Мёд
 tile.forestry.fluid.milk.name=Молоко
 tile.forestry.fluid.seedoil.name=Растительное масло
 
@@ -170,7 +173,9 @@ for.gui.imprinter.name=ИМПРИНТЕР ГЕНОМА
 for.gui.inactive=Неактивно
 for.gui.life=срок жизни
 for.gui.lifespan=Срок жизни
+for.gui.none=Нет
 for.gui.normal=Обычная
+for.gui.jubilance=Довольство: %s
 
 for.gui.escritoire.probe=Изучить образцы
 for.gui.escritoire.instructions=Положите генетический образец в центр, чтобы начать. Также положите несколько в левые слоты и изучите их для помощи.
@@ -224,6 +229,9 @@ for.gui.mail.nametrader=Назовите Вашу торговую станци�
 for.gui.mail.nothingtotrade=Торговой станции нечем торговать.
 for.gui.mail.notrader=Торговая станция с данным именем не доступна.
 for.gui.mail.pleasesend=Пожалуйста пришлите
+for.gui.mail.order.attached=Ваш заказ приложен.
+for.gui.mail.order.filled.one=Выполнен 1 заказ от %SENDER.
+for.gui.mail.order.filled.multiple=Выполнено заказов: %COUNT (отправитель: %SENDER).
 #Dunnofor.gui.mail.order.attached=Please find your order attached.
 #Dunnofor.gui.mail.order.filled.one=1 order from %SENDER was filled.
 #Dunnofor.gui.mail.order.filled.multiple=%COUNT orders from %SENDER were filled.
@@ -338,6 +346,7 @@ for.gui.temperature=Температура
 for.gui.tolerance=Устойчивость
 for.gui.temptol=Устойчивость к темп.
 for.gui.tooltip.tmi=Зажмите Shift для подробностей
+for.gui.tooltip.tml=Удерживайте Ctrl, чтобы увидеть описание
 for.gui.triple=Тройной
 for.gui.unknown=Неизвестный геном
 for.gui.warm=Жаркая
@@ -419,6 +428,122 @@ for.hints.usesofash.tag=Используйте Вашу золу!
 
 for.item.crated.grammar=В ящике: %s
 for.item.crated.unknown=Ящик с неизвестным содержимым
+item.cratedAcaciaSapling.name=Ящик: Саженец акации
+item.cratedAcaciaWood.name=Ящик: Древесина акации
+item.cratedApples.name=Ящик: Яблоко
+item.cratedAsh.name=Ящик: Ясень
+item.cratedBeeswax.name=Ящик: Пчелиный воск
+item.cratedBirchSapling.name=Ящик: Саженец берёзы
+item.cratedBirchWood.name=Ящик: Древесина берёзы
+item.cratedBogearth.name=Ящик: Болотная земля
+item.cratedBrass.name=Ящик: Бронзовый слиток
+item.cratedBrick.name=Ящик: Кирпич
+item.cratedCacti.name=Ящик: Кактус
+item.cratedCarrots.name=Ящик: Морковь
+item.cratedCharcoal.name=Ящик: Древесный уголь
+item.cratedCherry.name=Ящик: Вишня
+item.cratedChestnut.name=Ящик: Каштан
+item.cratedClay.name=Ящик: Глина
+item.cratedCoal.name=Ящик: Уголь
+item.cratedCobblestone.name=Ящик: Булыжник
+item.cratedCocoaComb.name=Ящик: Какао-соты
+item.cratedCookies.name=Ящик: Печенье
+item.cratedCrystallinePollen.name=Ящик: Скопление кристаллической пыльцы
+item.cratedDarkOakSapling.name=Ящик: Саженец тёмного дуба
+item.cratedDarkOakWood.name=Ящик: Древесина тёмного дуба
+item.cratedDates.name=Ящик: Финики
+item.cratedDirt.name=Ящик: Земля
+item.cratedDrippingCombs.name=Ящик: Капающие соты
+item.cratedFertilizer.name=Ящик: Удобрение
+item.cratedFrozenCombs.name=Ящик: Морозные соты
+item.cratedGlowstone.name=Ящик: Светящаяся пыль
+item.cratedGravel.name=Ящик: Гравий
+item.cratedHoneycombs.name=Ящик: Медовые соты
+item.cratedHoneydew.name=Ящик: Медвяная роса
+item.cratedHumus.name=Ящик: Гумус
+item.cratedJungleSapling.name=Ящик: Саженец дерева джунглей
+item.cratedJungleWood.name=Ящик: Древесина дерева джунглей
+item.cratedLapis.name=Ящик: Лазурит
+item.cratedLemon.name=Ящик: Лимон
+item.cratedMellowCombs.name=Ящик: Спелые соты
+item.cratedMossyCombs.name=Ящик: Замшелые соты
+item.cratedMulch.name=Ящик: Мульча
+item.cratedMycelium.name=Ящик: Мицелий
+item.cratedMysteriousCombs.name=Ящик: Таинственные соты
+item.cratedNaturaBarley.name=Ящик: Ячмень
+item.cratedNaturaBerryBlack.name=Ящик: Ежевика
+item.cratedNaturaBerryBlight.name=Ящик: Ягода увядания
+item.cratedNaturaBerryBlue.name=Ящик: Голубика
+item.cratedNaturaBerryDusk.name=Ящик: Сумеречная ягода
+item.cratedNaturaBerryMalo.name=Ящик: Ягода мало
+item.cratedNaturaBerryRasp.name=Ящик: Малина
+item.cratedNaturaBerrySky.name=Ящик: Небесная ягода
+item.cratedNaturaBerrySting.name=Ящик: Жалящая ягода
+item.cratedNaturaBlockHeatsand.name=Ящик: Раскалённый песок
+item.cratedNaturaBlockTainted.name=Ящик: Заражённая земля
+item.cratedNaturaBlueGlowshroom.name=Ящик: Синий светящийся гриб
+item.cratedNaturaGreenGlowshroom.name=Ящик: Зелёный светящийся гриб
+item.cratedNaturaLogBloodwood.name=Ящик: Древесина кровяного дерева
+item.cratedNaturaLogDarkwood.name=Ящик: Древесина тёмного дерева
+item.cratedNaturaLogEucalyptus.name=Ящик: Эвкалипт
+item.cratedNaturaLogFusewood.name=Ящик: Взрывное дерево
+item.cratedNaturaLogGhostwood.name=Ящик: Призрачное дерево
+item.cratedNaturaLogHopseed.name=Ящик: Дерево хмеля
+item.cratedNaturaLogSakura.name=Ящик: Сакура
+item.cratedNaturaLogWillow.name=Ящик: Ива
+item.cratedNaturaPotashApple.name=Ящик: Поташное яблоко
+item.cratedNaturaPurpleGlowshroom.name=Ящик: Фиолетовый светящийся гриб
+item.cratedNaturaSaplingBlood.name=Ящик: Саженец кровяного дерева
+item.cratedNaturaSaplingDarkwood.name=Ящик: Саженец тёмного дерева
+item.cratedNaturaSaplingEucalyptus.name=Ящик: Саженец эвкалипта
+item.cratedNaturaSaplingFusewood.name=Ящик: Саженец взрывного дерева
+item.cratedNaturaSaplingGhostwood.name=Ящик: Саженец призрачного дерева
+item.cratedNaturaSaplingHopseed.name=Ящик: Саженец дерева хмеля
+item.cratedNaturaSaplingMaple.name=Ящик: Саженец клёна
+item.cratedNaturaSaplingPurpleheart.name=Ящик: Саженец амаранта
+item.cratedNaturaSaplingRedwood.name=Ящик: Саженец секвойи
+item.cratedNaturaSaplingSakura.name=Ящик: Саженец сакуры
+item.cratedNaturaSaplingSilverbell.name=Ящик: Саженец снежноцвета
+item.cratedNaturaSaplingTiger.name=Ящик: Саженец тигрового дерева
+item.cratedNaturaSaplingWillow.name=Ящик: Саженец ивы
+item.cratedNetherbrick.name=Ящик: Незер-кирпич
+item.cratedNetherrack.name=Ящик: Незеррак
+item.cratedNetherwart.name=Ящик: Адский нарост
+item.cratedObsidian.name=Ящик: Обсидиан
+item.cratedPapaya.name=Ящик: Папайя
+item.cratedParchedCombs.name=Ящик: Пересохшие соты
+item.cratedPeat.name=Ящик: Торф
+item.cratedPhosphor.name=Ящик: Фосфор
+item.cratedPlum.name=Ящик: Слива
+item.cratedPodzol.name=Ящик: Подзол
+item.cratedPollen.name=Ящик: Скопление пыльцы
+item.cratedPotatoes.name=Ящик: Картофель
+item.cratedPowderyCombs.name=Ящик: Рыхлые соты
+item.cratedPropolis.name=Ящик: Прополис
+item.cratedRedSand.name=Ящик: Красный песок
+item.cratedRedstone.name=Ящик: Редстоун
+item.cratedReeds.name=Ящик: Тростник
+item.cratedRefractoryWax.name=Ящик: Огнеупорный воск
+item.cratedResin.name=Ящик: Липкая смола
+item.cratedRoyalJelly.name=Ящик: Маточное молочко
+item.cratedRubber.name=Ящик: Каучук
+item.cratedSand.name=Ящик: Песок
+item.cratedSandstone.name=Ящик: Песчаник
+item.cratedSaplings.name=Ящик: Саженец дуба
+item.cratedScrap.name=Ящик: Металлолом
+item.cratedSeeds.name=Ящик: Семена
+item.cratedSilkyCombs.name=Ящик: Шелковистые соты
+item.cratedSilver.name=Ящик: Серебряный слиток
+item.cratedSimmeringCombs.name=Ящик: Кипящие соты
+item.cratedSoulsand.name=Ящик: Песок душ
+item.cratedSpruceSapling.name=Ящик: Саженец ели
+item.cratedSpruceWood.name=Ящик: Древесина ели
+item.cratedStone.name=Ящик: Камень
+item.cratedStringyCombs.name=Ящик: Вязкие соты
+item.cratedWalnut.name=Ящик: Грецкий орех
+item.cratedWheat.name=Ящик: Пшеница
+item.cratedWheatenCombs.name=Ящик: Пшеничные соты
+item.cratedWood.name=Ящик: Древесина дуба
 
 for.no=Нет
 
@@ -471,6 +596,8 @@ item.for.adventurerBag.name=Рюкзак авантюриста
 item.for.adventurerBagT2.name=Тканый рюкзак авантюриста
 item.for.ambrosia.name=Амброзия
 item.for.apatite.name=Апатит
+item.for.coinBag.name=Рюкзак монетчика
+item.for.coinBagT2.name=Плетёный рюкзак монетчика
 
 item.for.apiaristBag.name=Рюкзак пчеловода
 item.for.apiaristBoots.name=Ботинки пчеловода
@@ -485,6 +612,7 @@ item.for.habitatLocator.name=Определитель ареала
 
 item.for.cart.beehouse.name=Вагонетка с пчелиным домиком
 item.for.cart.apiary.name=Вагонетка с пасекой
+item.for.beeCombs.name=Соты
 
 item.for.beeCombs.cocoa.name=Какао-соты
 item.for.beeCombs.darkened.name=Потемневшие соты
@@ -505,9 +633,11 @@ item.for.beeCombs.stringy.name=Вязкие соты
 item.for.beeCombs.wheaten.name=Пшеничные соты
 
 item.for.beeswax.name=Пчелиный воск
+item.for.beverage.name=Мёд
 
 item.for.beverage.meadCurative.name=Целебный мёд
 item.for.beverage.meadShort.name=Питный мёд
+item.for.beverage.mead.name=Мёд
 
 item.for.biomeFinder.name=Определитель ареала
 item.for.bituminousPeat.name=Смолистый торф
@@ -526,6 +656,7 @@ item.for.bucketJuice.name=Ведро фруктового сока
 item.for.bucketSeedOil.name=Ведро растительного масла
 item.for.bucketGlass.name=Ведро жидкого стекла
 item.for.bucketShortMead.name=Ведро питного мёда
+item.for.bucketMead.name=Ведро мёда
 
 item.for.canEmpty.name=Банка
 item.for.canEthanol.name=Банка этанола
@@ -535,14 +666,18 @@ item.for.canHoney.name=Банка мёда
 item.for.canIce.name=Банка льда
 item.for.canJuice.name=Банка сока
 item.for.canLava.name=Банка лавы
+item.for.canMead.name=Банка мёда
 item.for.canOil.name=Банка нефти
 item.for.canSeedOil.name=Банка растительного масла
+item.for.canShortMead.name=Банка питного мёда
 item.for.carton.name=Картон
+item.for.chipsets.name=Печатная плата
 
 item.for.circuitboard.basic.name=Основная печатная плата
 item.for.circuitboard.enhanced.name=Продвинутая печатная плата
 item.for.circuitboard.intricate.name=Усложнённая печатная плата
 item.for.circuitboard.refined.name=Усовершенствованная печатная плата
+item.for.craftingMaterial.name=Материал для крафта
 
 item.for.craftingMaterial.dissipationCharge.name=Рассеивающий заряд
 item.for.craftingMaterial.iceShard.name=Осколок льда
@@ -565,6 +700,14 @@ item.for.foresterBagT2.name=Тканый рюкзак лесника
 item.for.frameImpregnated.name=Пропитанная рамка
 item.for.frameProven.name=Проверенная рамка
 item.for.frameUntreated.name=Необработанная рамка
+for.frame.tooltip.durability=Прочность:
+for.frame.tooltip.territory=Территория:
+for.frame.tooltip.mutationRate=Частота мутаций:
+for.frame.tooltip.lifespan=Продолжительность жизни:
+for.frame.tooltip.production=Продуктивность:
+for.frame.tooltip.flowering=Цветение:
+for.frame.tooltip.geneticDecay=Деградация генов:
+item.for.fruits.name=Фрукт
 
 item.for.fruits.cherry.name=Вишня
 item.for.fruits.chestnut.name=Каштан
@@ -581,6 +724,7 @@ item.for.gearTin.name=Оловянная шестерня
 item.for.hardenedMachine.name=Укреплённый корпус
 
 item.for.honeydew.name=Медвяная роса
+item.for.honeyDrop.name=Капля мёда
 
 item.for.honeyDrop.charged.name=Заряженная капля
 item.for.honeyDrop.honey.name=Капля мёда
@@ -613,10 +757,14 @@ item.for.naturalistHelmet.name=Очки
 item.for.oakStick.name=Полированная палка
 item.for.peat.name=Торф
 item.for.phosphor.name=Фосфор
+item.for.phosphoricIodineCapsule.name=Фосфорно-йодная капсула
 item.for.pipette.name=Пипетка
+item.for.pollenFertile.name=Плодородная пыльца
+item.for.pollen.name=Скопление пыльцы
 
 item.for.pollen.crystalline.name=Скопление кристаллической пыльцы
 item.for.pollen.normal.name=Скопление пыльцы
+item.for.propolis.name=Прополис
 
 item.for.propolis.normal.name=Прополис
 item.for.propolis.sticky.name=Липкий прополис
@@ -631,8 +779,10 @@ item.for.refractoryHoney.name=Капсула мёда
 item.for.refractoryIce.name=Капсула льда
 item.for.refractoryJuice.name=Капсула сока
 item.for.refractoryLava.name=Капсула лавы
+item.for.refractoryMead.name=Капсула мёда
 item.for.refractoryOil.name=Капсула нефти
 item.for.refractorySeedOil.name=Капсула растительного масла
+item.for.refractoryShortMead.name=Капсула питного мёда
 item.for.refractoryWater.name=Капсула воды
 item.for.refractoryWax.name=Огнеупорный воск
 
@@ -652,6 +802,7 @@ item.for.stamps.name=Почтовая марка
 
 item.for.sturdyMachine.name=Прочный корпус
 item.for.tent.name=Палатка выжившего
+item.for.thermionicTubes.name=Электронная лампа
 
 item.for.thermionicTubes.ex-0.name=Медная электронная лампа
 item.for.thermionicTubes.ex-1.name=Оловянная электронная лампа
@@ -666,6 +817,7 @@ item.for.thermionicTubes.ex-9.name=Изумрудная электронная �
 item.for.thermionicTubes.ex-10.name=Апатитовая электронная лампа
 item.for.thermionicTubes.ex-11.name=Лазуритовая электронная лампа
 item.for.thermionicTubes.ex-12.name=Электронная лампа Края
+item.for.thermionicTubes.ex-13.name=Электронная лампа с ураном-238
 
 item.for.treealyzer.name=Анализатор деревьев
 
@@ -678,8 +830,10 @@ item.for.waxCapsuleFuel.name=Капсула топлива
 item.for.waxCapsuleHoney.name=Капсула мёда
 item.for.waxCapsuleIce.name=Капсула льда
 item.for.waxCapsuleJuice.name=Капсула сока
+item.for.waxCapsuleMead.name=Капсула мёда
 item.for.waxCapsuleOil.name=Капсула нефти
 item.for.waxCapsuleSeedOil.name=Капсула растительного масла
+item.for.waxCapsuleShortMead.name=Капсула питного мёда
 item.for.waxCapsuleWater.name=Капсула воды
 item.for.waxCast.name=Восковая форма
 
@@ -690,15 +844,18 @@ itemGroup.apiculture=Пчеловодство
 itemGroup.arboriculture=Лесоводство
 itemGroup.forestry=Forestry
 itemGroup.lepidopterology=Лепидоптерология
+tile.for.core.name=Анализатор / Секретер
 
 tile.for.core.0.name=Анализатор
 tile.for.core.1.name=Секретер
+tile.for.engine.name=Двигатель
 
 tile.for.engine.0.name=Электродвигатель
 tile.for.engine.1.name=Торфяной двигатель
 tile.for.engine.2.name=Биогазовый двигатель
 tile.for.engine.3.name=Биогенератор
 tile.for.engine.4.name=Заводной двигатель
+tile.for.factory.name=Механизм
 
 tile.for.factory.0.name=Разливочный механизм
 tile.for.factory.1.name=Плотник
@@ -708,22 +865,27 @@ tile.for.factory.4.name=Увлажнитель
 tile.for.factory.5.name=Соковыжималка
 tile.for.factory.6.name=Дистиллятор
 tile.for.factory.7.name=Вызыватель дождя
+tile.for.factory2.name=Механизм
 tile.for.factory2.0.name=Электроламповый завод
 tile.for.factory2.1.name=Сборщик дождя
 tile.for.factory2.2.name=Рабочий стол
+tile.for.mail.name=Почтовый ящик
 
 tile.for.mail.0.name=Почтовый ящик
 tile.for.mail.1.name=Торговая станция
 tile.for.mail.2.name=Сборщик марок
+tile.for.resources.name=Руда
 
 tile.for.resources.0.name=Апатитовая руда
 tile.for.resources.1.name=Медная руда
 tile.for.resources.2.name=Оловянная руда
+tile.for.resourceStorage.name=Блок
 
 tile.for.resourceStorage.0.name=Апатитовый блок
 tile.for.resourceStorage.1.name=Медный блок
 tile.for.resourceStorage.2.name=Оловянный блок
 tile.for.resourceStorage.3.name=Бронзовый блок
+tile.for.soil.name=Почва
 
 tile.for.soil.0.name=Гумус
 tile.for.soil.1.name=Болотная земля
@@ -752,6 +914,9 @@ neiintegration.chance.lessThan1=<1%
 neiintegration.handler.forestry.shaped=Forestry: Форменное
 neiintegration.handler.forestry.shapeless=Forestry: Бесформенное
 neiintegration.handler.forestry.fabricator.worth=Стоимость:
+for.jubilance.climate=Требуется предпочтительный климат
+for.jubilance.hermit=Не будет производить продукцию, если рядом есть другие живые существа
+for.jubilance.resource=Требуется %s в качестве основания
 
 ################
 # ERRORS
@@ -762,122 +927,124 @@ for.errors.isRaining.desc=Дождь
 for.errors.isRaining.help=Только устойчивые летуны могут работать во время дождя.
 for.errors.noDrone.desc=Нет трутня
 for.errors.noDrone.help=Спаривание требует наличия трутня.
-for.errors.noFlower.desc=No flowers
-for.errors.noFlower.help=Hive members are not finding the right flowers. Use the Beealyzer to learn their flower preference.
-for.errors.noQueen.desc=No queen
-for.errors.noQueen.help=Supply this hive with a queen or a princess and a drone.
-for.errors.noSky.desc=Sky obstructed
-for.errors.noSky.help=The hive requires direct sunlight from above.
-for.errors.notDay.desc=Not daytime
-for.errors.notDay.help=The bees can only work during the daytime.
-for.errors.notGloomy.desc=Not dark enough
-for.errors.notGloomy.help=The bees can only work in darkness.
-for.errors.notLucid.desc=Not bright enough
-for.errors.notLucid.help=The bees have trouble navigating in the dark.
-for.errors.notNight.desc=Not nighttime
-for.errors.notNight.help=The bees can only work during the night.
-for.errors.tooHot.desc=Too Hot
-for.errors.tooHot.help=The bees are melting in the heat here and unable to work. Use a Habitat Locator to find a cooler climate.
-for.errors.tooCold.desc=Too Cold
-for.errors.tooCold.help=The bees are huddled together to survive the freezing cold here. Use a Habitat Locator to find a warmer climate.
-for.errors.tooHumid.desc=Too Humid
-for.errors.tooHumid.help=The climate here has made the bees' wings too damp to fly. Use a Habitat Locator to find a dryer climate.
-for.errors.tooArid.desc=Too Dry
-for.errors.tooArid.help=The dry climate here has made the bees parched and unable to work. Use a Habitat Locator to find a wetter climate.
+for.errors.noFlower.desc=Нет цветов
+for.errors.noFlower.help=Пчёлы не находят нужные цветы. Используйте анализатор пчёл, чтобы узнать их предпочтения.
+for.errors.noQueen.desc=Нет матки
+for.errors.noQueen.help=Дайте этому улью матку или принцессу с трутнем.
+for.errors.noSky.desc=Небо перекрыто
+for.errors.noSky.help=Улью нужен прямой солнечный свет сверху.
+for.errors.notDay.desc=Не дневное время
+for.errors.notDay.help=Пчёлы могут работать только днём.
+for.errors.notGloomy.desc=Недостаточно темно
+for.errors.notGloomy.help=Пчёлы могут работать только в темноте.
+for.errors.notLucid.desc=Недостаточно светло
+for.errors.notLucid.help=Пчёлам трудно ориентироваться в темноте.
+for.errors.notNight.desc=Не ночное время
+for.errors.notNight.help=Пчёлы могут работать только ночью.
+for.errors.tooHot.desc=Слишком жарко
+for.errors.tooHot.help=Пчёлы тают от жары и не могут работать. Используйте локатор среды обитания, чтобы найти более прохладный климат.
+for.errors.tooCold.desc=Слишком холодно
+for.errors.tooCold.help=Пчёлы сбились в кучу, чтобы пережить холод. Используйте локатор среды обитания, чтобы найти более тёплый климат.
+for.errors.tooHumid.desc=Слишком влажно
+for.errors.tooHumid.help=Влажный климат сделал крылья пчёл слишком влажными для полёта. Используйте локатор среды обитания, чтобы найти более сухой климат.
+for.errors.tooArid.desc=Слишком сухо
+for.errors.tooArid.help=Сухой климат пересушил пчёл, и они не могут работать. Используйте локатор среды обитания, чтобы найти более влажный климат.
 
 # MACHINES
-for.errors.noPower.desc=No Power
-for.errors.noPower.help=This machine requires RF energy from an engine to function.
-for.errors.noRedstone.desc=Requires Redstone
-for.errors.noRedstone.help=This machine requires a redstone signal to activate it.
-for.errors.disabledRedstone.desc=Disabled by Redstone
-for.errors.disabledRedstone.help=This machine is being disabled by a redstone signal.
-for.errors.noRecipe.desc=No recipe
-for.errors.noRecipe.help=No matching recipe was found for the supplied resources.
-for.errors.noResource.desc=Missing resources
-for.errors.noResource.help=More resources need to be supplied for operation.
-for.errors.noResourceInventory.desc=Inventory needs resources
-for.errors.noResourceInventory.help=Resources need to be added to the machine's inventory to begin crafting this recipe.
-for.errors.noResourceLiquid.desc=Missing liquid resources
-for.errors.noResourceLiquid.help=More liquid resources need to be supplied for operation.
-for.errors.noSpace.desc=No inventory space
-for.errors.noSpace.help=Empty this machine's inventory.
-for.errors.noSpaceTank.desc=No tank space
-for.errors.noSpaceTank.help=Empty this machine's liquid tank.
-for.errors.notDark.desc=Not dark enough
-for.errors.notDark.help=A lower light level is required for operation.
+for.errors.noPower.desc=Нет питания
+for.errors.noPower.help=Этой машине требуется энергия RF от двигателя.
+for.errors.noRedstone.desc=Требуется редстоун-сигнал
+for.errors.noRedstone.help=Этой машине требуется сигнал редстоуна для активации.
+for.errors.disabledRedstone.desc=Отключено редстоуном
+for.errors.disabledRedstone.help=Эта машина отключена сигналом редстоуна.
+for.errors.noRecipe.desc=Нет рецепта
+for.errors.noRecipe.help=Не найден подходящий рецепт для указанных ресурсов.
+for.errors.noResource.desc=Не хватает ресурсов
+for.errors.noResource.help=Для работы требуется больше ресурсов.
+for.errors.noResourceInventory.desc=Инвентарю нужны ресурсы
+for.errors.noResourceInventory.help=Добавьте ресурсы в инвентарь машины, чтобы начать крафт по этому рецепту.
+for.errors.noResourceLiquid.desc=Не хватает жидких ресурсов
+for.errors.noResourceLiquid.help=Для работы требуется больше жидких ресурсов.
+for.errors.noSpace.desc=Нет места в инвентаре
+for.errors.noSpace.help=Освободите инвентарь этой машины.
+for.errors.noSpaceTank.desc=Нет места в цистерне
+for.errors.noSpaceTank.help=Освободите цистерну этой машины.
+for.errors.notDark.desc=Недостаточно темно
+for.errors.notDark.help=Для работы нужен более низкий уровень освещённости.
 
 # RAIN TANK
-for.errors.notRaining.desc=No rain
-for.errors.notRaining.help=Operation is only possible when it is raining.
-for.errors.noRainBiome.desc=Never rains
-for.errors.noRainBiome.help=This location never receives rain.
-for.errors.noSkyRainTank.desc=Sky obstructed
-for.errors.noSkyRainTank.help=Clear the area above this machine so it can gather rain.
+for.errors.notRaining.desc=Нет дождя
+for.errors.notRaining.help=Работа возможна только во время дождя.
+for.errors.noRainBiome.desc=Дождь никогда не идёт
+for.errors.noRainBiome.help=В этом месте дождь никогда не идёт.
+for.errors.noSkyRainTank.desc=Небо перекрыто
+for.errors.noSkyRainTank.help=Освободите область над этой машиной, чтобы она могла собирать дождь.
 
 # ALYZERS
-for.errors.noHoney.desc=Honey required
-for.errors.noHoney.help=This gadget requires honey drops or honeydew for operation.
-for.errors.noSpecimen.desc=Nothing to analyze
-for.errors.noSpecimen.help=Supply a specimen to analyze.
+for.errors.noHoney.desc=Требуется мёд
+for.errors.noHoney.help=Это устройство требует капли мёда или медвяную росу для работы.
+for.errors.noSpecimen.desc=Нечего анализировать
+for.errors.noSpecimen.help=Дайте образец для анализа.
 
 # ENGINES
-for.errors.forcedCooldown.desc=Forced Cooldown
-for.errors.forcedCooldown.help=The engine has overheated and must cool down before it can start again.
-for.errors.noEnergyNet.desc=No electricity
-for.errors.noEnergyNet.help=Your world is barren of any electricity. (Install IndustrialCraft\u00b2.)
-for.errors.noFuel.desc=No fuel
-for.errors.noFuel.help=This engine requires fuel to run. Replenish this machine's fuel supplies.
-for.errors.noHeat.desc=Not warmed up
-for.errors.noHeat.help=This engine requires a heat source to run. Refill the heating tank.
+for.errors.forcedCooldown.desc=Принудительное охлаждение
+for.errors.forcedCooldown.help=Двигатель перегрелся и должен остыть, прежде чем сможет запуститься снова.
+for.errors.noEnergyNet.desc=Нет электричества
+for.errors.noEnergyNet.help=В вашем мире нет электричества. (Установите IndustrialCraft\u00b2.)
+for.errors.noFuel.desc=Нет топлива
+for.errors.noFuel.help=Этому двигателю нужно топливо для работы. Пополните запасы топлива.
+for.errors.noHeat.desc=Недостаточно нагрето
+for.errors.noHeat.help=Этому двигателю нужен источник тепла для работы. Наполните нагревательный бак.
 
 # TRADE STATION
-for.errors.noStamps.desc=Need Stamps
-for.errors.noStamps.help=The trade station requires more stamps to pay postage.
-for.errors.noPaper.desc=Need Paper
-for.errors.noPaper.help=The trade station requires more paper to send letters.
-for.errors.noSupplies.desc=Need Supplies
-for.errors.noSupplies.help=The trade station requires more supplies to send.
-for.errors.noTrade.desc=No Trade Set
-for.errors.noTrade.help=The trade station requires items to Send and Receive.
+for.errors.noStamps.desc=Нужны марки
+for.errors.noStamps.help=Торговой станции нужно больше марок для оплаты пересылки.
+for.errors.noPaper.desc=Нужна бумага
+for.errors.noPaper.help=Торговой станции нужно больше бумаги для отправки писем.
+for.errors.noSupplies.desc=Нужны припасы
+for.errors.noSupplies.help=Торговой станции нужно больше припасов для отправки.
+for.errors.noTrade.desc=Торговля не настроена
+for.errors.noTrade.help=Торговая станция требует предметы для отправки и получения.
 
 # TRADE STATION NAMING
-for.errors.notAlphaNumeric.desc=Invalid Name
-for.errors.notAlphaNumeric.help=A Trade Station name must consist of letters and numbers only.
-for.errors.notUnique.desc=Not Unique
-for.errors.notUnique.help=Trade Station names must be unique and this name is already taken.
+for.errors.notAlphaNumeric.desc=Недопустимое имя
+for.errors.notAlphaNumeric.help=Имя торговой станции должно состоять только из букв и цифр.
+for.errors.notUnique.desc=Не уникально
+for.errors.notUnique.help=Имена торговых станций должны быть уникальными, и это имя уже занято.
 
 # LETTERS
-for.errors.noRecipient.desc=No Recipient
-for.errors.noRecipient.help=You need to address your letter to a recipient to send it.
-for.errors.notPostpaid.desc=Stamps Needed
-for.errors.notPostpaid.help=Apply more stamps to pay the postal service.
+for.errors.noRecipient.desc=Нет получателя
+for.errors.noRecipient.help=Нужно указать получателя письма.
+for.errors.notPostpaid.desc=Требуются марки
+for.errors.notPostpaid.help=Наклейте больше марок, чтобы оплатить почтовые услуги.
 
 # CIRCUIT BOARDS
-for.errors.circuitMismatch.desc=Layout Mismatch
-for.errors.circuitMismatch.help=Amount of tubes does not match size of circuit board.
-for.errors.noCircuitBoard.desc=Board Missing
-for.errors.noCircuitBoard.help=Insert a circuit board to solder the selected tubes onto it.
-for.errors.noCircuitLayout.desc=No Layouts Found
-for.errors.noCircuitLayout.help=No layouts available due to the current game settings.
+for.errors.circuitMismatch.desc=Несоответствие схемы
+for.errors.circuitMismatch.help=Количество ламп не соответствует размеру схемы.
+for.errors.noCircuitBoard.desc=Нет платы
+for.errors.noCircuitBoard.help=Вставьте схему, чтобы припаять выбранные лампы.
+for.errors.noCircuitLayout.desc=Схемы не найдены
+for.errors.noCircuitLayout.help=Нет доступных схем из-за текущих настроек игры.
 
 # FARMS
-for.errors.noFarmland.desc=No Farmland
-for.errors.noFarmland.help=Smooth sandstone, bricks or stone bricks create a platform the farm will build on.
-for.errors.noFertilizer.desc=No Fertilizer
-for.errors.noFertilizer.help=Farms require fertilizer for function. Compost is insufficient.
-for.errors.noLiquid.desc=No Water
-for.errors.noLiquid.help=Depending on rainfall, temperature and humidity farms need to be supplied with varying amounts of water.
+for.errors.noFarmland.desc=Нет площадки для фермы
+for.errors.noFarmland.help=Гладкий песчаник, кирпичи или каменные кирпичи создают платформу, на которой ферма будет строить.
+for.errors.noFertilizer.desc=Нет удобрений
+for.errors.noFertilizer.help=Для работы фермам нужны удобрения. Компоста недостаточно.
+for.errors.noLiquid.desc=Нет воды
+for.errors.noLiquid.help=В зависимости от осадков, температуры и влажности фермам нужно разное количество воды.
 
 # DEPRECATED
-for.errors.invalidBiome.desc=Hostile environment
-for.errors.invalidBiome.help=Machine or inhabitants cannot work in this biome.
-for.errors.noDisposal.desc=Waste not disposable
-for.errors.noDisposal.help=Insufficient space to dispose of waste products.
-for.errors.unknown.desc=Unknown error
-for.errors.unknown.help=Congratulations, you found a glitch.
-for.errors.wrongStacksize.desc=Too Many Items
-for.errors.wrongStacksize.help=Only single items can be used here.
+for.errors.invalidBiome.desc=Враждебная среда
+for.errors.invalidBiome.help=Машина или обитатели не могут работать в этом биоме.
+for.errors.noDisposal.desc=Нельзя утилизировать отходы
+for.errors.noDisposal.help=Недостаточно места для утилизации отходов.
+for.errors.unknown.desc=Неизвестная ошибка
+for.errors.unknown.help=Поздравляем, вы нашли глюк.
+for.errors.wrongStacksize.desc=Слишком много предметов
+for.errors.wrongStacksize.help=Здесь можно использовать только одиночные предметы.
+item.for.beeLarvaeGE.name=Личинка
+entity.Villager.apiarist=Пчеловод
 
 ####################
 # APICULTURE
@@ -899,6 +1066,7 @@ forestry.allele.effect.drunkard=Опьянение
 forestry.allele.effect.exploration=Исследовательность
 forestry.allele.effect.glacial=Замораживание
 forestry.allele.effect.fertile=Плодородие
+forestry.allele.effect.festiveEaster=Праздничный
 forestry.allele.effect.heroic=Геройство
 forestry.allele.effect.ignition=Воспламенение
 forestry.allele.effect.misanthrope=Окончание
@@ -1022,7 +1190,7 @@ for.chat.command.forestry.stats.save.key.discovered=Обнаружено
 for.chat.command.forestry.stats.save.key.discovered.symbol=X
 for.chat.command.forestry.stats.save.key.blacklisted=Запрещено
 for.chat.command.forestry.stats.save.key.blacklisted.symbol=BL
-for.chat.command.forestry.stats.save.key.notCounted=Not counted for the species total
+for.chat.command.forestry.stats.save.key.notCounted=Не учитывается в общем подсчёте вида
 for.chat.command.forestry.stats.save.key.notCounted.symbol=NC
 for.chat.command.forestry.stats.save.mode=Режим: %s
 
@@ -1092,6 +1260,8 @@ for.genus.bees.vengeful=Vengeful
 
 item.for.beePrincessGE.name=Принцесса
 item.for.beeQueenGE.name=Матка
+item.for.beeDroneGE.name=Трутень
+tile.for.alveary.name=Часть улья
 
 tile.for.alveary.0.name=Пчелиный улей
 tile.for.alveary.1.name=Вход улья
@@ -1101,10 +1271,13 @@ tile.for.alveary.4.name=Обогреватель улья
 tile.for.alveary.5.name=Кондиционер улья
 tile.for.alveary.6.name=Стабилизатор улья
 tile.for.alveary.7.name=Сито улья
+tile.for.apiculture.name=Пасека
 
 tile.for.apiculture.0.name=Пасека
+tile.for.apicultureChest.name=Сундук пчеловода
 tile.for.apicultureChest.0.name=Сундук пчеловода
 tile.for.apiculture.2.name=Пчелиный домик
+tile.for.beehives.name=Улей
 
 tile.for.beehives.1.name=Лесной улей
 tile.for.beehives.2.name=Луговой улей
@@ -1114,11 +1287,13 @@ tile.for.beehives.5.name=Драконий улей
 tile.for.beehives.6.name=Снежный улей
 tile.for.beehives.7.name=Болотный улей
 tile.for.beehives.8.name=Улей роя
+tile.for.candle.name=Свеча
 
 tile.for.candle.dyed.lit.name=Светлая крашеная свеча
 tile.for.candle.dyed.stump.name=Тёмная крашеная свеча
 tile.for.candle.lit.name=Светлая свеча
 tile.for.candle.stump.name=Тёмная свеча
+tile.for.stump.name=Обрубок свечи
 
 tile.for.stump.0.name=Потухшая свеча
 
@@ -1126,25 +1301,26 @@ tile.for.stump.0.name=Потухшая свеча
 # MULTIBLOCK
 ####################
 
-for.multiblock.error.notConnected=The MultiBlock is not connected to a controller. This could be due to lag, or a bug. If the problem persists, try breaking and re-placing the block.
-for.multiblock.error.invalid.interior=%d, %d, %d - (%s) Block is not valid for use in the machine's interior.
-for.multiblock.error.invalid.part=The multiblock part @ %d, %d, %d is incompatible with machines of type %s.
-for.multiblock.error.small=The multiblock is too small. It must be at least %d X, %d Y, %d Z.
-for.multiblock.error.large.x=The multiblock is too large, it may be at most %d blocks in the X dimension.
-for.multiblock.error.large.y=The multiblock is too large, it may be at most %d blocks in the Y dimension.
-for.multiblock.error.large.z=The multiblock is too large, it may be at most %d blocks in the Z dimension.
-for.multiblock.error.small.x=The multiblock is too small, it must be at least %d blocks in the X dimension.
-for.multiblock.error.small.y=The multiblock is too small, it must be at least %d blocks in the Y dimension.
-for.multiblock.error.small.z=The multiblock is too small, it must be at least %d blocks in the Z dimension.
+for.multiblock.error.notConnected=Многоблок не подключён к контроллеру. Это может быть связано с задержкой или ошибкой. Если проблема не исчезнет, попробуйте сломать и заново установить блок.
+for.multiblock.error.invalid.interior=%d, %d, %d - (%s) Блок нельзя использовать внутри этой машины.
+for.multiblock.error.invalid.part=Часть многоблока @ %d, %d, %d несовместима с машинами типа %s.
+for.multiblock.error.small=Многоблок слишком мал. Минимум: %d X, %d Y, %d Z.
+for.multiblock.error.large.x=Многоблок слишком большой: не более %d блоков по оси X.
+for.multiblock.error.large.y=Многоблок слишком большой: не более %d блоков по оси Y.
+for.multiblock.error.large.z=Многоблок слишком большой: не более %d блоков по оси Z.
+for.multiblock.error.small.x=Многоблок слишком мал: минимум %d блоков по оси X.
+for.multiblock.error.small.y=Многоблок слишком мал: минимум %d блоков по оси Y.
+for.multiblock.error.small.z=Многоблок слишком мал: минимум %d блоков по оси Z.
 
-for.multiblock.alveary.error.needSlabs=The Alveary must have wooden slabs on top.
-for.multiblock.alveary.error.needSpace=The alveary needs space around the top for the bees to enter and exit.
-for.multiblock.alveary.error.needPlainOnTop=The Alveary must have plain alveary blocks for the top level.
-for.multiblock.alveary.error.needPlainInterior=The Alveary must have plain alveary blocks for the interior.
+for.multiblock.alveary.error.needSlabs=Многокорпусный улей должен иметь деревянные плиты сверху.
+for.multiblock.alveary.error.needSpace=Альвеарию нужно пространство сверху, чтобы пчёлы могли входить и выходить.
+for.multiblock.alveary.error.needPlainOnTop=Для верхнего уровня альвеария нужны обычные блоки альвеария.
+for.multiblock.alveary.error.needPlainInterior=Для внутренних частей альвеария нужны обычные блоки альвеария.
 
-for.multiblock.farm.error.needPlainBand=The Farm must have plain farm blocks for the third level.
-for.multiblock.farm.error.needPlainInterior=The Farm must have plain farm blocks for the interior.
-for.multiblock.farm.error.needGearbox=The farm must have a gearbox to accept power and do work.
+for.multiblock.farm.error.needPlainBand=У фермы должны быть обычные блоки фермы на третьем уровне.
+for.multiblock.farm.error.needPlainInterior=Для внутренних частей фермы нужны обычные блоки фермы.
+for.multiblock.farm.error.needGearbox=Ферме нужна коробка передач для приёма энергии и работы.
+entity.Villager.arborist=Лесовод
 
 ####################
 # ARBORICULTURE
@@ -1232,8 +1408,10 @@ for.trees.grammar.germling.type=Рассада
 for.trees.grammar.germling=%TYPE %SPECIES
 for.trees.grammar.pollen.type=Пыльца
 for.trees.grammar.pollen=%TYPE %SPECIES
+tile.for.saplingGE.name=Саженец
 for.trees.grammar.sapling.type=Саженец
 for.trees.grammar.sapling=%TYPE %SPECIES
+tile.for.leaves.name=Листва
 for.trees.grammar.leaves.type=Листва
 for.trees.grammar.leaves=%TYPE %SPECIES
 
@@ -1274,11 +1452,22 @@ for.trees.species.ipe=муравьиного дерева
 for.trees.species.padauk=падука
 for.trees.species.cocobolo=кокоболо
 for.trees.species.zebrawood=зебрано
+tile.for.fences.name=Забор
 
 for.fences.grammar=Забор из %TYPE
+tile.for.logs.name=Древесина
+tile.for.logsFireproof.name=Огнеупорная древесина
 for.log.grammar=Древесина %TYPE
+tile.for.planks.name=Доски
+tile.for.planksFireproof.name=Огнеупорные доски
 for.planks.grammar=Доски из %TYPE
+tile.for.slabs.name=Деревянная плита
+tile.for.slabsFireproof.name=Огнеупорная деревянная плита
+tile.for.slabsDouble.name=Двойная деревянная плита
+tile.for.slabsDoubleFireproof.name=Двойная огнеупорная деревянная плита
 for.slab.grammar=Плита из %TYPE
+tile.for.stairs.name=Лестница
+tile.for.stairsFireproof.name=Огнеупорная лестница
 for.stairs.grammar=Ступеньки из %TYPE
 
 for.trees.woodType.larch=лиственницы
@@ -1310,16 +1499,20 @@ for.trees.woodType.ipe=муравьиного дерева
 for.trees.woodType.padauk=падука
 for.trees.woodType.cocobolo=кокоболо
 for.trees.woodType.zebrawood=зебрано
+tile.for.fencesFireproof.name=Огнеупорный забор
 
 tile.for.fireproof=%s (Огнестойкость)
 
 item.for.grafter.name=Садовый нож
 item.for.grafterProven.name=Проверенный садовый нож
+tile.for.arboriculture.name=Сундук лесовода
 
 tile.for.arboriculture.0.name=Сундук лесовода
+item.for.sapling.name=Саженец
 
 tile.for.saplingGE.0.name=Саженец
 tile.for.leaves.0.name=Листва
+tile.for.pods.name=Стручок
 tile.for.pods.0.name=Стручок
 
 ####################
@@ -1343,6 +1536,7 @@ for.circuit.manualRubber=Плантация резины
 for.circuit.manualShroom=Грибная ферма
 for.circuit.manualSucculent=Кактусовая ферма
 for.circuit.manualVegetable=Овощная ферма
+for.circuit.manualIC2Crop=Ферма культур IC2
 
 for.gui.farm.title=Ферма
 for.gui.hydr.heat=тепла
@@ -1372,15 +1566,21 @@ for.hints.valve.tag=Источник воды!
 for.trigger.lowFertilizer=Удобрение
 for.trigger.lowLiquid=Цистерна воды
 for.trigger.lowSoil=Почва
+tile.for.ffarm.name=Блок фермы
 
 tile.for.ffarm.0.name=Блок фермы
 tile.for.ffarm.2.name=Редуктор фермы
 tile.for.ffarm.3.name=Люк фермы
 tile.for.ffarm.4.name=Вентиль фермы
 tile.for.ffarm.5.name=Блок управления фермы
+tile.for.mushroom.name=Гриб
 
 tile.for.mushroom.0.name=Гриб
 tile.for.mushroom.1.name=Гриб
+item.for.serumGE.name=Сыворотка
+item.for.caterpillarGE.name=Гусеница
+item.for.butterflyGE.name=Бабочка
+entity.Forestry.butterflyGE.name=Бабочка
 
 ####################
 # LEPIDOPTEROLOGY
@@ -1397,6 +1597,7 @@ for.chat.command.forestry.butterfly.kill.format=Формат: /%s [<dimension#>]
 for.butterflies.hybrid=Гибрид: %PRIMARY-%SECONDARY
 
 for.butterflies.species.geometridae.brimstone=Пяденица Боярышниковая
+for.butterflies.species.geometridae.latticeHeath=Пяденица Решётчатая
 for.butterflies.species.geometridae.latticedHeath=Пяденица Клеверная
 for.butterflies.species.nymphalidae.blueDuke=Евфалия Дурга
 for.butterflies.species.nymphalidae.blueMorphoM=Морфо Менелай
@@ -1442,6 +1643,7 @@ item.for.butterfly.name=Бабочка
 item.for.flutterlyzer.name=Анализатор бабочек
 item.for.lepidopteristBag.name=Рюкзак лепидоптеролога
 item.for.moth.name=Мотылёк
+tile.for.lepidopterology.name=Сундук лепидоптеролога
 tile.for.lepidopterology.0.name=Сундук лепидоптеролога
 
 ####################
@@ -1529,169 +1731,175 @@ for.plugin.enderIO.description=Плагин совместимости для En
 for.plugin.immersiveengineering.description=Плагин совместимости для Immersive Engineering.
 for.plugin.growthcraft.description=Плагин совместимости для GrowthCraft.
 for.plugin.erebus.description=Плагин совместимости для Erebus.
+for.plugin.rotarycraft.description=Плагин совместимости для RotaryCraft.
+for.plugin.minefactoryreloaded.description=Плагин совместимости для MineFactoryReloaded.
+for.plugin.etfuturum.description=Плагин совместимости для EtFuturumRequiem.
 
 ####################
 # CONFIG FILES
 ####################
 
-for.config.performance=Performance
-for.config.performance.particleFX=Particle Effects
-for.config.performance.particleFX.comment=Enables particle effects. Note that Forestry respects Minecraft's reduced particle video settings.
-for.config.performance.backpacks.resupply=Backpack Resupply
-for.config.performance.backpacks.resupply.comment=Enable backpack resupply. You may want to set this to false on busy servers.
+for.config.performance=Производительность
+for.config.performance.particleFX=Эффекты частиц
+for.config.performance.particleFX.comment=Включает эффекты частиц. Учтите, что Forestry учитывает настройку Minecraft «уменьшенные частицы».
+for.config.performance.backpacks.resupply=Пополнение рюкзаков
+for.config.performance.backpacks.resupply.comment=Включает пополнение рюкзаков. На загруженных серверах может потребоваться отключить эту настройку.
 
-for.config.world.generate=World Generation
+for.config.world.generate=Генерация мира
 
-for.config.world.generate.retrogen.normal=Retrogen
-for.config.world.generate.retrogen.normal.comment=Creates Forestry world generation in chunks that were created before the mod was added.
-for.config.world.generate.retrogen.forced=Forced Retrogen
-for.config.world.generate.retrogen.forced.comment=Creates Forestry world generation in all chunks, even if they were generated there before.
+for.config.world.generate.retrogen.normal=Ретрогенерация
+for.config.world.generate.retrogen.normal.comment=Создаёт генерацию мира Forestry в чанках, созданных до установки мода.
+for.config.world.generate.retrogen.forced=Принудительная ретрогенерация
+for.config.world.generate.retrogen.forced.comment=Создаёт генерацию мира Forestry во всех чанках, даже если они уже были сгенерированы.
 
-for.config.world.generate.ore.apatite=Generate Apatite
-for.config.world.generate.ore.apatite.comment=Generates apatite ore blocks in the world.
-for.config.world.generate.ore.copper=Generate Copper
-for.config.world.generate.ore.copper.comment=Generates copper ore blocks in the world.
-for.config.world.generate.ore.tin=Generate Tin
-for.config.world.generate.ore.tin.comment=Generates tin ore blocks in the world.
+for.config.world.generate.ore.apatite=Генерация апатита
+for.config.world.generate.ore.apatite.comment=Генерирует блоки апатитовой руды в мире.
+for.config.world.generate.ore.copper=Генерация меди
+for.config.world.generate.ore.copper.comment=Генерирует блоки медной руды в мире.
+for.config.world.generate.ore.tin=Генерация олова
+for.config.world.generate.ore.tin.comment=Генерирует блоки оловянной руды в мире.
 
-for.config.world.generate.beehives.amount=Beehives Generation Amount
-for.config.world.generate.beehives.amount.comment=Sets how many beehives spawn in the world.
-for.config.world.generate.beehives.debug=Debug Beehive Generation
-for.config.world.generate.beehives.debug.comment=Force Forestry to generate a beehive at every possible location. (This will break your world. Only useful to developers)
+for.config.world.generate.beehives.amount=Количество генерируемых ульев
+for.config.world.generate.beehives.amount.comment=Задаёт, сколько ульев появляется в мире.
+for.config.world.generate.beehives.debug=Отладочная генерация ульев
+for.config.world.generate.beehives.debug.comment=Заставляет Forestry генерировать улей в каждом возможном месте. (Это сломает ваш мир. Полезно только разработчикам)
 
-for.config.world.generate.villagers=Generate Villagers
-for.config.world.generate.villagers.comment=Generates forestry villagers and their houses.
+for.config.world.generate.villagers=Генерация жителей
+for.config.world.generate.villagers.comment=Генерирует жителей Forestry и их дома.
 
-for.config.crafting=Crafting
-for.config.crafting.bronze=Craft Bronze
-for.config.crafting.bronze.comment=Enables the crafting recipe for bronze.
-for.config.crafting.stamps.enabled=Craft Stamps
-for.config.crafting.stamps.enabled.comment=Enables the crafting recipe for stamps. Disable to use stamps as a currency.
-for.config.crafting.stamps.disabled=Disabled Stamps
-for.config.crafting.stamps.disabled.comment=Disables the crafting recipe for certain stamps.
+for.config.crafting=Крафт
+for.config.crafting.bronze=Крафт бронзы
+for.config.crafting.bronze.comment=Включает рецепт крафта бронзы.
+for.config.crafting.stamps.enabled=Крафт марок
+for.config.crafting.stamps.enabled.comment=Включает рецепт крафта марок. Отключите, чтобы использовать марки как валюту.
+for.config.crafting.stamps.disabled=Отключённые марки
+for.config.crafting.stamps.disabled.comment=Отключает рецепт крафта отдельных марок.
 
-for.config.tweaks=Tweaks
+for.config.tweaks=Твики
+for.config.tweaks.gui.showBackpackDurability=Показывает полоску прочности на рюкзаках, указывающую, насколько они заполнены.
 
-for.config.tweaks.gui.mail.alert.enabled=Mail Alert
-for.config.tweaks.gui.mail.alert.enabled.comment=Enables the new mail alert box.
-for.config.tweaks.gui.mail.alert.xPosition=Horizontal Position
-for.config.tweaks.gui.mail.alert.xPosition.comment=Horizontal Position of the mail alert box on the screen.
-for.config.tweaks.gui.mail.alert.yPosition=Vertical Position
-for.config.tweaks.gui.mail.alert.yPosition.comment=Vertical Position of the mail alert box on the screen.
+for.config.tweaks.gui.mail.alert.enabled=Оповещение о почте
+for.config.tweaks.gui.mail.alert.enabled.comment=Включает окно оповещения о новой почте.
+for.config.tweaks.gui.mail.alert.xPosition=Горизонтальная позиция
+for.config.tweaks.gui.mail.alert.xPosition.comment=Горизонтальная позиция окна оповещения о почте на экране.
+for.config.tweaks.gui.mail.alert.yPosition=Вертикальная позиция
+for.config.tweaks.gui.mail.alert.yPosition.comment=Вертикальная позиция окна оповещения о почте на экране.
 
-for.config.tweaks.gui.tabs.hints=Hints
-for.config.tweaks.gui.tabs.hints.comment=Enables the hints tab on machine and engine guis.
-for.config.tweaks.gui.tabs.speed=Tab Speed
-for.config.tweaks.gui.tabs.speed.comment=Set the speed at which the gui side tabs open and close.
-for.config.tweaks.gui.tabs.energy=Energy Tab
-for.config.tweaks.gui.tabs.energy.comment=Display the energy statistics tab on energy consumers.
+for.config.tweaks.gui.tabs.hints=Подсказки
+for.config.tweaks.gui.tabs.hints.comment=Включает вкладку подсказок в интерфейсах машин и двигателей.
+for.config.tweaks.gui.tabs.speed=Скорость вкладок
+for.config.tweaks.gui.tabs.speed.comment=Задаёт скорость открытия боковых вкладок интерфейса.
+for.config.tweaks.gui.tabs.energy=Вкладка энергии
+for.config.tweaks.gui.tabs.energy.comment=Показывает вкладку статистики энергии у потребителей энергии.
 
-for.config.tweaks.gui.tooltip.liquidamount=Liquid Tooltip
-for.config.tweaks.gui.tooltip.liquidamount.comment=Display liquid amounts in tank tooltips.
+for.config.tweaks.gui.tooltip.liquidamount=Подсказка о жидкости
+for.config.tweaks.gui.tooltip.liquidamount.comment=Показывает количество жидкости во всплывающих подсказках цистерн.
 
-for.config.tweaks.permissions=Permissions
-for.config.tweaks.permissions.comment=Enables access restrictions on forestry machines.
-for.config.tweaks.version.check=Version Check
-for.config.tweaks.version.check.comment=Enables update and version check notice.
+for.config.tweaks.permissions=Права доступа
+for.config.tweaks.permissions.comment=Включает ограничения доступа к машинам Forestry.
+for.config.tweaks.version.check=Проверка версии
+for.config.tweaks.version.check.comment=Включает уведомления о обновлениях и проверку версий.
 
-for.config.tweaks.farms.size=Farm Size
-for.config.tweaks.farms.size.comment=Sets the size multiplier of the farmland.
-for.config.tweaks.farms.square=Square Farms
-for.config.tweaks.farms.square.comment=Makes farms use a square layout instead of a diamond one.
-for.config.tweaks.farms.enderlily=EnderLily Farm Support
-for.config.tweaks.farms.enderlily.comment=Enables farm support for ExtraUtilities Ender-lily seeds.
-for.config.tweaks.farms.magicalcrops=Magical Crops Farm Support
-for.config.tweaks.farms.magicalcrops.comment=Enables farm support for Magical Crops.
+for.config.tweaks.farms.size=Размер ферм
+for.config.tweaks.farms.size.comment=Задаёт множитель размера сельскохозяйственных угодий.
+for.config.tweaks.farms.square=Квадратные фермы
+for.config.tweaks.farms.square.comment=Делает фермы квадратной формы вместо ромбовидной.
+for.config.tweaks.farms.enderlily=Поддержка ферм эндер-лилий
+for.config.tweaks.farms.enderlily.comment=Включает поддержку ферм для семян эндер-лилий из Extra Utilities.
+for.config.tweaks.farms.magicalcrops=Поддержка ферм Magical Crops
+for.config.tweaks.farms.magicalcrops.comment=Включает поддержку ферм для Magical Crops.
 
-for.config.genetics=Genetics
-for.config.genetics.clear.invalid.chromosomes=Clear Invalid Chromosomes
-for.config.genetics.clear.invalid.chromosomes.comment=Clears chromosomes which contain invalid alleles. Might rescue your save if it is crashing after the removal of a bee addon.
-for.config.genetics.pollinate.vanilla.trees=Pollinate Vanilla Trees
-for.config.genetics.pollinate.vanilla.trees.comment=Allow bees, butterflies, and players to pollinate vanilla tree leaves. When disabled, vanilla trees must be analyzed before they can be pollinated.
-for.config.genetics.research.boost.multiplier=Research Mutation Multiplier
-for.config.genetics.research.boost.multiplier.comment=Multiplies the chance of a mutation when it has been discovered in the Escritoire.
-for.config.genetics.research.boost.max.percent=Research Mutation Max
-for.config.genetics.research.boost.max.percent.comment=The maximum percentage boost that can be applied by researching a mutation in the Escritoire.
+for.config.genetics=Генетика
+for.config.genetics.clear.invalid.chromosomes=Очистка недействительных хромосом
+for.config.genetics.clear.invalid.chromosomes.comment=Очищает хромосомы с недействительными аллелями. Может спасти ваш мир после краша из-за удаления аддона пчёл.
+for.config.genetics.pollinate.vanilla.trees=Опыление ванильных деревьев
+for.config.genetics.pollinate.vanilla.trees.comment=Разрешает пчёлам, бабочкам и игрокам опылять листву ванильных деревьев. Если отключено, ванильные деревья нужно сначала проанализировать.
+for.config.genetics.research.boost.multiplier=Множитель мутаций исследований
+for.config.genetics.research.boost.multiplier.comment=Умножает шанс мутации, когда она обнаружена в секретере.
+for.config.genetics.research.boost.max.percent=Максимум мутаций исследований
+for.config.genetics.research.boost.max.percent.comment=Максимальный процентный бонус, который можно получить за исследование мутации в секретере.
 
-for.config.difficulty=Difficulty
-for.config.difficulty.game.mode=Game Mode
-for.config.difficulty.game.mode.comment=Set to your preferred game mode. Mismatch with the server may cause visual glitches with recipes.
-for.config.difficulty.recreate.definitions=Recreate Definitions
-for.config.difficulty.recreate.definitions.comment=Forces recreation of the game mode definitions in config/forestry/gamemodes.
-for.config.difficulty.loot.rare=Rare Loot
-for.config.difficulty.loot.rare.comment=Makes dungeon loot generated by forestry rarer.
+for.config.difficulty=Сложность
+for.config.difficulty.game.mode=Игровой режим
+for.config.difficulty.game.mode.comment=Устанавливает предпочитаемый игровой режим. Несоответствие с сервером может вызывать визуальные сбои с рецептами.
+for.config.difficulty.recreate.definitions=Пересоздание определений
+for.config.difficulty.recreate.definitions.comment=Принудительно пересоздаёт определения игровых режимов в config/forestry/gamemodes.
+for.config.difficulty.loot.rare=Редкая добыча
+for.config.difficulty.loot.rare.comment=Делает добычу из подземелий Forestry более редкой.
 
-for.config.structures=Structures
-for.config.structures.disabled=Disabled Structures
-for.config.structures.disabled.comment=List specific structures to disable them.
+for.config.structures=Структуры
+for.config.structures.disabled=Отключённые структуры
+for.config.structures.disabled.comment=Перечислите конкретные структуры, чтобы отключить их.
 
-for.config.fluids=Fluids
-for.config.fluids.enable.format=Enables %s fluid.
-for.config.fluid.blocks=Fluid Blocks
-for.config.fluid.blocks.enable.format=Enables %s in-world fluid block.
+for.config.fluids=Жидкости
+for.config.fluids.enable.format=Включает жидкость %s.
+for.config.fluid.blocks=Блоки жидкостей
+for.config.fluid.blocks.enable.format=Включает блок жидкости %s в мире.
 
-for.config.debug.enabled=Debug Mode
-for.config.debug.enabled.comment=Enable Debug mode (only useful to developers).
+for.config.debug.enabled=Режим отладки
+for.config.debug.enabled.comment=Включает режим отладки (полезно только разработчикам).
 
-for.config.beekeeping.mode=Beekeeping Mode
-for.config.beekeeping.mode.comment=Change the beekeeping mode.
-for.config.beekeeping.second.princess=Second Princess Chance
-for.config.beekeeping.second.princess.comment=Percent chance of a second princess drop, for limited/skyblock maps.
-for.config.beekeeping.flowers.accepted=Accepted Flowers
-for.config.beekeeping.flowers.accepted.comment=Accepted flowers allow bees to work. Format is 'modid:name:meta', one per line. The format for wildcard  metadata is 'modid:name'.
-for.config.beekeeping.flowers.plantable=Plantable Flowers
-for.config.beekeeping.flowers.plantable.comment=Plantable flowers are placed by bees. All plantable flowers are automatically accepted flowers. Format is 'modid:name:meta', one per line. The format for wildcard  metadata is 'modid:name'.
+for.config.beekeeping.mode=Режим пчеловодства
+for.config.beekeeping.mode.comment=Изменяет режим пчеловодства.
+for.config.beekeeping.second.princess=Шанс второй принцессы
+for.config.beekeeping.second.princess.comment=Процентный шанс выпадения второй принцессы на ограниченных/небесных картах.
+for.config.beekeeping.flowers.accepted=Принимаемые цветы
+for.config.beekeeping.flowers.accepted.comment=Принимаемые цветы позволяют пчёлам работать. Формат: 'modid:name:meta', по одному в строке. Для подстановочных данных формат 'modid:name'.
+for.config.beekeeping.flowers.plantable=Высаживаемые цветы
+for.config.beekeeping.flowers.plantable.comment=Высаживаемые пчёлами цветы. Все высаживаемые цветы автоматически принимаются. Формат: 'modid:name:meta', по одному в строке. Для подстановочных данных формат 'modid:name'.
 
-for.config.species.blacklist=Species Blacklist
-for.config.species.blacklist.comment=Add species to blacklist identified by their uid, one per line.
+for.config.species.blacklist=Чёрный список видов
+for.config.species.blacklist.comment=Добавляет виды в чёрный список по их uid, по одному в строке.
 
-for.config.butterfly.entities.spawn.limit=Butterfly Spawn Limit
-for.config.butterfly.entities.spawn.limit.comment=Butterflies will stop natural spawning once this limit is reached.
-for.config.butterfly.entities.maximum=Butterfly Maximum
-for.config.butterfly.entities.maximum.comment=New butterflies will stay in item form and will not take flight once this limit is reached.
-for.config.butterfly.entities.pollination=Butterfly Pollination
-for.config.butterfly.entities.pollination.comment=Allow butterflies to pollinate leaves.
+for.config.butterfly.entities.spawn.limit=Лимит появления бабочек
+for.config.butterfly.entities.spawn.limit.comment=Бабочки перестают появляться естественным образом после достижения этого лимита.
+for.config.butterfly.entities.maximum=Максимум бабочек
+for.config.butterfly.entities.maximum.comment=Новые бабочки останутся в виде предметов и не взлетят после достижения этого лимита.
+for.config.butterfly.entities.pollination=Опыление бабочками
+for.config.butterfly.entities.pollination.comment=Разрешает бабочкам опылять листву.
+for.config.butterfly.entities.disable.leaf.spawns=Отключить появление бабочек из листвы
+for.config.butterfly.entities.disable.leaf.spawns.comment=Запрещает случайным бабочкам самостоятельно появляться из листвы Forestry.
 
-for.config.backpacks.item.stacks.format=Add itemStacks for the %s's backpack here in the format 'modid:name:meta'. For wildcard metadata the format is 'modid:name'.
-for.config.backpacks.ore.dict.format=Add ore dictionary names for the %s's backpack here in the format 'oreDictName'.
+for.config.backpacks.item.stacks.format=Добавьте здесь itemStacks для рюкзака %s в формате 'modid:name:meta'. Для подстановочных данных формат 'modid:name'.
+for.config.backpacks.ore.dict.format=Добавьте здесь названия из словаря руд (ore dictionary) для рюкзака %s в формате 'oreDictName'.
 
-for.config.gamemode=Game Mode
+for.config.gamemode=Игровой режим
 
-for.config.gamemode.energy.demand.modifier.comment=Modifies the energy required to activate machines, as well as the max amount of energy stored and accepted.
-for.config.gamemode.farms.fertilizer.value.comment=Modifies the time a piece of fertilizer lasts in a farm.
+for.config.gamemode.energy.demand.modifier.comment=Изменяет энергию, требуемую для активации машин, а также максимальное количество энергии, которое можно хранить и принимать.
+for.config.gamemode.farms.fertilizer.value.comment=Изменяет время, в течение которого одна порция удобрений действует на ферме.
 
-for.config.gamemode.fuel.ethanol.generator.comment=modifies the energy provided by ethanol in a Bio Generator.
-for.config.gamemode.fuel.ethanol.combustion.comment=modifies the energy provided by ethanol in Buildcraft Combustion Engines.
-for.config.gamemode.fuel.biomass.generator.comment=modifies the energy provided by Biomass in a Bio Generator.
-for.config.gamemode.fuel.biomass.biogas.comment=modifies the energy provided by Biomass in Biogas Engines.
+for.config.gamemode.fuel.ethanol.generator.comment=изменяет энергию, производимую этанолом в биогенераторе.
+for.config.gamemode.fuel.ethanol.combustion.comment=изменяет энергию, производимую этанолом в двигателях внутреннего сгорания BuildCraft.
+for.config.gamemode.fuel.biomass.generator.comment=изменяет энергию, производимую биомассой в биогенераторе.
+for.config.gamemode.fuel.biomass.biogas.comment=изменяет энергию, производимую биомассой в биогазовых двигателях.
 
-for.config.gamemode.recipe.output.fertilizer.apatite.comment=amount of fertilizer yielded by the recipe using apatite.
-for.config.gamemode.recipe.output.fertilizer.ash.comment=amount of fertilizer yielded by the recipe using ash.
-for.config.gamemode.recipe.output.compost.wheat.comment=amount of compost yielded by the recipe using wheat.
-for.config.gamemode.recipe.output.compost.ash.comment=amount of compost yielded by the recipe using ash.
-for.config.gamemode.recipe.output.humus.fertilizer.comment=amount of humus yielded by the recipe using fertilizer.
-for.config.gamemode.recipe.output.humus.compost.comment=amount of humus yielded by the recipe using compost.
-for.config.gamemode.recipe.output.bogearth.bucket.comment=amount of bog earth yielded by the recipe using buckets.
-for.config.gamemode.recipe.output.bogearth.can.comment=amount of bog earth yielded by the recipes using cans, cells or capsules.
-for.config.gamemode.recipe.output.can.comment=amount yielded by the recipe for tin cans.
-for.config.gamemode.recipe.output.capsule.comment=amount yielded by the recipe for wax capsules.
-for.config.gamemode.recipe.output.refractory.comment=amount yielded by the recipe for refractory capsules.
+for.config.gamemode.recipe.output.fertilizer.apatite.comment=количество удобрений, получаемых по рецепту с апатитом.
+for.config.gamemode.recipe.output.fertilizer.ash.comment=количество удобрений, получаемых по рецепту с золой.
+for.config.gamemode.recipe.output.compost.wheat.comment=количество компоста, получаемого по рецепту с пшеницей.
+for.config.gamemode.recipe.output.compost.ash.comment=количество компоста, получаемого по рецепту с золой.
+for.config.gamemode.recipe.output.humus.fertilizer.comment=количество гумуса, получаемого по рецепту с удобрениями.
+for.config.gamemode.recipe.output.humus.compost.comment=количество гумуса, получаемого по рецепту с компостом.
+for.config.gamemode.recipe.output.bogearth.bucket.comment=количество болотной земли, получаемой по рецепту с вёдрами.
+for.config.gamemode.recipe.output.bogearth.can.comment=количество болотной земли, получаемой по рецептам с банками, ячейками или капсулами.
+for.config.gamemode.recipe.output.can.comment=количество, получаемое по рецепту для жестяных банок.
+for.config.gamemode.recipe.output.capsule.comment=количество, получаемое по рецепту для восковых капсул.
+for.config.gamemode.recipe.output.refractory.comment=количество, получаемое по рецепту для огнеупорных капсул.
 
-for.config.gamemode.fermenter.cycles.fertilizer.comment=modifies the amount of cycles fertilizer can keep a fermenter going.
-for.config.gamemode.fermenter.cycles.compost.comment=modifies the amount of cycles compost can keep a fermenter going.
-for.config.gamemode.fermenter.value.fertilizer.comment=modifies the amount of biomass per cycle a fermenter will produce using fertilizer.
-for.config.gamemode.fermenter.value.compost.comment=modifies the amount of biomass per cycle a fermenter will produce using compost.
-for.config.gamemode.fermenter.yield.sapling.comment=modifies the base amount of biomass a sapling will yield in a fermenter, affected by sappiness trait.
-for.config.gamemode.fermenter.yield.cactus.comment=modifies the amount of biomass a piece of cactus will yield in a fermenter.
-for.config.gamemode.fermenter.yield.wheat.comment=modifies the amount of biomass a piece of wheat will yield in a fermenter.
-for.config.gamemode.fermenter.yield.cane.comment=modifies the amount of biomass a piece of sugar cane will yield in a fermenter.
-for.config.gamemode.fermenter.yield.mushroom.comment=modifies the amount of biomass a mushroom will yield in a fermenter.
+for.config.gamemode.fermenter.cycles.fertilizer.comment=изменяет количество циклов, которое удобрения могут поддерживать работу бродильного аппарата.
+for.config.gamemode.fermenter.cycles.compost.comment=изменяет количество циклов, которое компост может поддерживать работу бродильного аппарата.
+for.config.gamemode.fermenter.value.fertilizer.comment=изменяет количество биомассы за цикл, которое бродильный аппарат производит из удобрений.
+for.config.gamemode.fermenter.value.compost.comment=изменяет количество биомассы за цикл, которое бродильный аппарат производит из компоста.
+for.config.gamemode.fermenter.yield.sapling.comment=изменяет базовое количество биомассы, которое саженец даёт в бродильном аппарате; зависит от признака сокоотдачи.
+for.config.gamemode.fermenter.yield.cactus.comment=изменяет количество биомассы, которое один кактус даёт в бродильном аппарате.
+for.config.gamemode.fermenter.yield.wheat.comment=изменяет количество биомассы, которое пшеница даёт в бродильном аппарате.
+for.config.gamemode.fermenter.yield.cane.comment=изменяет количество биомассы, которое сахарный тростник даёт в бродильном аппарате.
+for.config.gamemode.fermenter.yield.mushroom.comment=изменяет количество биомассы, которое гриб даёт в бродильном аппарате.
 
-for.config.gamemode.squeezer.liquid.seed.comment=modifies the amount of seed oil squeezed from a single seed. other sources are based off this.
-for.config.gamemode.squeezer.liquid.apple.comment=modifies the amount of juice squeezed from a single apple. other sources are based off this.
-for.config.gamemode.squeezer.mulch.apple.comment=modifies the chance of mulch per squeezed apple.
+for.config.gamemode.squeezer.liquid.seed.comment=изменяет количество растительного масла, выжимаемого из одного семени. Остальные источники основаны на этом значении.
+for.config.gamemode.squeezer.liquid.apple.comment=изменяет количество сока, выжимаемого из одного яблока. Остальные источники основаны на этом значении.
+for.config.gamemode.squeezer.mulch.apple.comment=изменяет шанс получения мульчи из одного выжатого яблока.
 
-for.config.gamemode.energy.engine.clockwork.comment=Enable the clockwork engine.
+for.config.gamemode.energy.engine.clockwork.comment=Включает заводной двигатель.
 
 ###################################
 # CUSTOM BEE AND TREE SPECIES NAMES

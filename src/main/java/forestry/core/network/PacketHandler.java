@@ -21,6 +21,7 @@ import cpw.mods.fml.common.network.FMLNetworkEvent.ServerCustomPacketEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import forestry.core.proxy.Proxies;
+import forestry.core.utils.Log;
 import io.netty.buffer.ByteBufInputStream;
 
 public class PacketHandler {
@@ -40,12 +41,16 @@ public class PacketHandler {
 
         try {
             byte packetIdOrdinal = data.readByte();
+            if (packetIdOrdinal < 0 || packetIdOrdinal >= PacketIdServer.VALUES.length) {
+                Log.warning("Received server packet with invalid id %d", packetIdOrdinal);
+                return;
+            }
             PacketIdServer packetId = PacketIdServer.VALUES[packetIdOrdinal];
             IForestryPacketServer packetHandler = packetId.getPacketHandler();
             packetHandler.readData(data);
             packetHandler.onPacketData(data, player);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to handle incoming server packet", ex);
         }
     }
 
@@ -56,12 +61,16 @@ public class PacketHandler {
 
         try {
             byte packetIdOrdinal = data.readByte();
+            if (packetIdOrdinal < 0 || packetIdOrdinal >= PacketIdClient.VALUES.length) {
+                Log.warning("Received client packet with invalid id %d", packetIdOrdinal);
+                return;
+            }
             PacketIdClient packetId = PacketIdClient.VALUES[packetIdOrdinal];
             IForestryPacketClient packetHandler = packetId.getPacketHandler();
             packetHandler.readData(data);
             packetHandler.onPacketData(data, player);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to handle incoming client packet", ex);
         }
     }
 

@@ -49,7 +49,7 @@ public class CraftGuideIntegration {
             Log.fine("Adding crafting handler for the bottler.");
             m.invoke(null, new CraftGuideBottler());
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to register CraftGuide handlers", ex);
         }
     }
 }

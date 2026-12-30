@@ -17,6 +17,8 @@ import net.minecraft.client.resources.IResource;
 import net.minecraft.client.resources.IResourceManager;
 import net.minecraft.util.ResourceLocation;
 
+import forestry.core.utils.Log;
+
 public class FontColour {
 
     private static final ResourceLocation colourDefinitions = new ForestryResource("config/colour.properties");
@@ -30,7 +32,13 @@ public class FontColour {
     }
 
     public synchronized int get(String key) {
-        return Integer.parseInt(mappings.getProperty(key, defaultMappings.getProperty(key, "d67fff")), 16);
+        String value = mappings.getProperty(key, defaultMappings.getProperty(key, "d67fff"));
+        try {
+            return Integer.parseInt(value, 16);
+        } catch (NumberFormatException ex) {
+            Log.warning("Invalid colour definition for %s: %s", key, value);
+            return 0xd67fff;
+        }
     }
 
     public void load(IResourceManager texturepack) {
@@ -43,7 +51,7 @@ public class FontColour {
                 mappings.putAll(defaultMappings);
             }
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.logThrowable("Failed to load default font colour definitions", e);
         }
 
         if (texturepack == null) {
@@ -58,7 +66,7 @@ public class FontColour {
         } catch (FileNotFoundException ignored) {
             // Resource pack does not provide an override.
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.logThrowable("Failed to load font colour definitions from resource pack", e);
         }
     }
 }

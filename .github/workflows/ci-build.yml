@@ -1,0 +1,104 @@
+name: CI Build
+
+# Fork-local CI: the GTNH reusable build-and-test workflow fails to start
+# (startup_failure) on this repository, while the release workflow works.
+# This job mirrors the release workflow setup but runs the full build
+# (compile + tests + checks) so changes are verified before a release.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+      - 'arena/**'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    env:
+      VERSION: dev
+    steps:
+      - name: Checkout mod repo
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 32
+
+      - name: Determine JDK versions
+        id: list-jdk-versions
+        shell: bash
+        run: |
+          (
+            echo 'java-versions<<EOF'
+            echo 8
+            echo 17
+            echo 21
+            if [[ -f gradle/gradle-daemon-jvm.properties ]]; then
+              yq -pprops -oprops '.toolchainVersion' gradle/gradle-daemon-jvm.properties
+            fi
+            echo EOF
+          ) | tee -a "${GITHUB_OUTPUT}"
+
+      - name: Set up JDK versions
+        uses: actions/setup-java@v5
+        with:
+          java-version: ${{ steps.list-jdk-versions.outputs.java-versions }}
+          distribution: 'zulu'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v5
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Setup the workspace
+        run: ./gradlew --build-cache --info --stacktrace setupCIWorkspace
+
+      - name: Compile main sources
+        run: ./gradlew --build-cache --stacktrace compileJava
+
+      - name: Compile test sources
+        run: ./gradlew --build-cache --stacktrace compileTestJava
+
+      - name: Run MathUtilTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.utils.MathUtilTest"
+
+      - name: Run ColourUtilTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.utils.ColourUtilTest"
+
+      - name: Run DayMonthTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.utils.DayMonthTest"
+
+      - name: Run FontColourTest
+        run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.render.FontColourTest"
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            build/test-results/**
+            build/reports/tests/**
+
+      - name: Spotless check
+        run: ./gradlew --build-cache --stacktrace spotlessCheck
+
+      - name: Assemble jar
+        run: ./gradlew --build-cache --stacktrace assemble
+
+      - name: Report formatting diff as annotations
+        if: failure()
+        shell: bash
+        run: |
+          ./gradlew spotlessApply > /tmp/spotless.txt 2>&1 || true
+          python3 - <<'PY'
+          import subprocess
+          diff = subprocess.run(["git", "diff", "-U0"], capture_output=True, text=True).stdout
+          changed = [l for l in diff.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+          print(f"::notice::spotlessApply changed lines: {len(changed)}")
+          for line in changed[:45]:
+              print(f"::error::spotless diff: {line.replace('%', '%25')}")
+          PY

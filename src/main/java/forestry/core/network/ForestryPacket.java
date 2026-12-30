@@ -12,6 +12,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 
 import cpw.mods.fml.common.network.internal.FMLProxyPacket;
+import forestry.core.utils.Log;
 import io.netty.buffer.Unpooled;
 
 public abstract class ForestryPacket implements IForestryPacket {
@@ -26,7 +27,7 @@ public abstract class ForestryPacket implements IForestryPacket {
             data.writeByte(id.ordinal());
             writeData(data);
         } catch (IOException e) {
-            e.printStackTrace();
+            Log.logThrowable("Failed to serialize packet " + getClass().getSimpleName(), e);
         }
 
         return new FMLProxyPacket(Unpooled.wrappedBuffer(bytes.toByteArray()), PacketHandler.channelId);

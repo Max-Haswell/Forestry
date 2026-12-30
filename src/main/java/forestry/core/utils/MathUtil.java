@@ -16,13 +16,28 @@ public class MathUtil {
         return result.floatValue();
     }
 
+    private static float clampToFloatRange(float result) {
+        if (result > Float.MAX_VALUE) {
+            return Float.MAX_VALUE;
+        } else if (result < -Float.MAX_VALUE) {
+            return -Float.MAX_VALUE;
+        }
+        return result;
+    }
+
     public static float safeMultiply(float a, float b) {
+        if (!Float.isFinite(a) || !Float.isFinite(b)) {
+            return clampToFloatRange(a * b);
+        }
         BigDecimal bigA = BigDecimal.valueOf(a);
         BigDecimal bigB = BigDecimal.valueOf(b);
         return clampToFloatRange(bigA.multiply(bigB));
     }
 
     public static float safeAdd(float a, float b) {
+        if (!Float.isFinite(a) || !Float.isFinite(b)) {
+            return clampToFloatRange(a + b);
+        }
         BigDecimal bigA = BigDecimal.valueOf(a);
         BigDecimal bigB = BigDecimal.valueOf(b);
         return clampToFloatRange(bigA.add(bigB));

@@ -37,7 +37,7 @@ public class VillageHandlerApiculture implements IVillageCreationHandler, IVilla
         try {
             MapGenStructureIO.func_143031_a(ComponentVillageBeeHouse.class, "Forestry:BeeHouse");
         } catch (Throwable e) {
-            Log.severe("Failed to register village beehouse.");
+            Log.logThrowable("Failed to register village beehouse", e);
         }
     }
 

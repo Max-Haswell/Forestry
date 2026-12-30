@@ -39,15 +39,23 @@ public class ItemHoneycomb extends ItemForestryMultiPass {
         return false;
     }
 
+    private static EnumHoneyComb getCombTypeForStack(ItemStack stack) {
+        int damage = stack.getItemDamage();
+        if (damage < 0 || damage >= EnumHoneyComb.VALUES.length) {
+            return EnumHoneyComb.HONEY;
+        }
+        return EnumHoneyComb.VALUES[damage];
+    }
+
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        EnumHoneyComb honeyComb = EnumHoneyComb.VALUES[stack.getItemDamage()];
+        EnumHoneyComb honeyComb = getCombTypeForStack(stack);
         return super.getUnlocalizedName(stack) + "." + honeyComb.name;
     }
 
     @Override
     public int getColorFromItemStack(ItemStack itemstack, int j) {
-        EnumHoneyComb honeyComb = EnumHoneyComb.VALUES[itemstack.getItemDamage()];
+        EnumHoneyComb honeyComb = getCombTypeForStack(itemstack);
         if (j == 0) {
             return honeyComb.primaryColor;
         } else {
