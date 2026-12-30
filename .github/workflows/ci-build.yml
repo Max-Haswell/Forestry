@@ -74,29 +74,6 @@ jobs:
       - name: Run FontColourTest
         run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.render.FontColourTest"
 
-      - name: Report test diagnostics as annotations
-        if: always()
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import glob
-          import os
-          import xml.etree.ElementTree as ET
-          files = sorted(glob.glob("build/test-results/**/*.xml", recursive=True))
-          print(f"::notice::test result files: {files}")
-          print(f"::notice::build dir entries: {sorted(os.listdir('build')) if os.path.isdir('build') else 'no build dir'}")
-          for path in files:
-              root = ET.parse(path).getroot()
-              print(f"::notice file={path},line=1,title=testsuite::{root.get('name')} tests={root.get('tests')} failures={root.get('failures')} errors={root.get('errors')} skipped={root.get('skipped')}")
-              for tc in root.iter("testcase"):
-                  for fail in list(tc.iter("failure")) + list(tc.iter("error")):
-                      text = (fail.text or "").strip().splitlines()
-                      detail = (fail.get("message") or (text[0] if text else "unknown failure")).replace("\n", " ")[:500]
-                      print(f"::error file={path},line=1,title={tc.get('classname')}::{tc.get('name')}: {detail}")
-                      for extra in text[1:4]:
-                          print(f"::error file={path},line=1,title={tc.get('classname')}::{extra.strip()[:300]}")
-          PY
-
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -111,3 +88,17 @@ jobs:
 
       - name: Assemble jar
         run: ./gradlew --build-cache --stacktrace assemble
+
+      - name: Report formatting diff as annotations
+        if: failure()
+        shell: bash
+        run: |
+          ./gradlew spotlessApply > /tmp/spotless.txt 2>&1 || true
+          python3 - <<'PY'
+          import subprocess
+          diff = subprocess.run(["git", "diff", "-U0"], capture_output=True, text=True).stdout
+          changed = [l for l in diff.splitlines() if l[:1] in "+-" and not l.startswith(("+++", "---"))]
+          print(f"::notice::spotlessApply changed lines: {len(changed)}")
+          for line in changed[:45]:
+              print(f"::error::spotless diff: {line.replace('%', '%25')}")
+          PY
