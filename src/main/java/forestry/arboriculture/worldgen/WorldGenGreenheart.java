@@ -39,7 +39,7 @@ public class WorldGenGreenheart extends WorldGenTree {
 
         // Add some smaller twigs below for flavour
         for (int times = 0; times < height / 4; times++) {
-            int h = 10 + world.rand.nextInt(height - 10);
+            int h = 10 + world.rand.nextInt(Math.max(1, height - 10));
             if (world.rand.nextBoolean() && h < height / 2) {
                 h = height / 2 + world.rand.nextInt(height / 2);
             }

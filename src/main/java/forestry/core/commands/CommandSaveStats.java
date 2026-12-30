@@ -52,6 +52,7 @@ public final class CommandSaveStats extends SubCommand {
 
     public CommandSaveStats(IStatsSaveHelper saveHelper, ICommandModeHelper modeHelper) {
         super("save");
+        setPermLevel(SubCommand.PermLevel.ADMIN);
         this.saveHelper = saveHelper;
         this.modeHelper = modeHelper;
     }

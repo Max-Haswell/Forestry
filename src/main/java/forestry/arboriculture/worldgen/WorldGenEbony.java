@@ -49,7 +49,7 @@ public class WorldGenEbony extends WorldGenTree {
 
         // Add tree top
         for (int times = 0; times < 2 * height; times++) {
-            int h = 2 * girth + world.rand.nextInt(height - girth);
+            int h = 2 * girth + world.rand.nextInt(Math.max(1, height - girth));
             if (world.rand.nextBoolean() && h < height / 2) {
                 h = height / 2 + world.rand.nextInt(height / 2);
             }
