@@ -74,6 +74,21 @@ jobs:
       - name: Run FontColourTest
         run: ./gradlew --build-cache --stacktrace test --tests "forestry.core.render.FontColourTest"
 
+      - name: Report test failures as annotations
+        if: failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import glob
+          import xml.etree.ElementTree as ET
+          for path in sorted(glob.glob("build/test-results/test/*.xml")):
+              for tc in ET.parse(path).getroot().iter("testcase"):
+                  for fail in list(tc.iter("failure")) + list(tc.iter("error")):
+                      text = (fail.text or "").strip().splitlines()
+                      detail = (fail.get("message") or (text[0] if text else "unknown failure")).replace("\n", " ")[:500]
+                      print(f"::error file={path},line=1,title={tc.get('classname')}::{tc.get('name')}: {detail}")
+          PY
+
       - name: Upload test reports
         if: always()
         uses: actions/upload-artifact@v4
