@@ -32,7 +32,13 @@ public class FontColour {
     }
 
     public synchronized int get(String key) {
-        return Integer.parseInt(mappings.getProperty(key, defaultMappings.getProperty(key, "d67fff")), 16);
+        String value = mappings.getProperty(key, defaultMappings.getProperty(key, "d67fff"));
+        try {
+            return Integer.parseInt(value, 16);
+        } catch (NumberFormatException ex) {
+            Log.warning("Invalid colour definition for %s: %s", key, value);
+            return 0xd67fff;
+        }
     }
 
     public void load(IResourceManager texturepack) {

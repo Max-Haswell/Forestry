@@ -156,16 +156,14 @@ public final class CommandSaveStats extends SubCommand {
                 return;
             }
 
-            FileOutputStream fileout = new FileOutputStream(file);
-            BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(fileout, "UTF-8"));
+            try (BufferedWriter writer = new BufferedWriter(
+                    new OutputStreamWriter(new FileOutputStream(file), "UTF-8"))) {
+                writer.write("# " + Constants.MOD + newLine + "# " + Version.getVersion() + newLine);
 
-            writer.write("# " + Constants.MOD + newLine + "# " + Version.getVersion() + newLine);
-
-            for (String line : statistics) {
-                writer.write(line + newLine);
+                for (String line : statistics) {
+                    writer.write(line + newLine);
+                }
             }
-
-            writer.close();
 
         } catch (IOException ex) {
             CommandHelpers.sendLocalizedChatMessage(sender, "for.chat.command.forestry.stats.save.error3");

@@ -48,9 +48,17 @@ public class ItemCircuitBoard extends ItemForestryMultiPass {
         return true;
     }
 
+    private static EnumCircuitBoardType getBoardTypeForStack(ItemStack stack) {
+        int damage = stack.getItemDamage();
+        if (damage < 0 || damage >= EnumCircuitBoardType.VALUES.length) {
+            return EnumCircuitBoardType.BASIC;
+        }
+        return EnumCircuitBoardType.VALUES[damage];
+    }
+
     @Override
     public int getColorFromItemStack(ItemStack itemstack, int pass) {
-        EnumCircuitBoardType type = EnumCircuitBoardType.VALUES[itemstack.getItemDamage()];
+        EnumCircuitBoardType type = getBoardTypeForStack(itemstack);
         if (pass == 0) {
             return type.getPrimaryColor();
         } else {
@@ -60,7 +68,7 @@ public class ItemCircuitBoard extends ItemForestryMultiPass {
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        EnumCircuitBoardType type = EnumCircuitBoardType.VALUES[stack.getItemDamage()];
+        EnumCircuitBoardType type = getBoardTypeForStack(stack);
         return "item.for.circuitboard." + type.toString().toLowerCase(Locale.ENGLISH);
     }
 

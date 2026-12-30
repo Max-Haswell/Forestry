@@ -126,12 +126,17 @@ public class PacketLetterInfoResponse extends ForestryPacket implements IForestr
             tradegood = data.readItemStack();
             required = data.readItemStacks();
 
+            short stationStateOrdinal = data.readShort();
+            if (stationStateOrdinal < 0 || stationStateOrdinal >= EnumStationState.values().length) {
+                throw new IOException("Invalid station state ordinal: " + stationStateOrdinal);
+            }
+
             this.tradeInfo = new TradeStationInfo(
                     address,
                     owner,
                     tradegood,
                     required,
-                    EnumStationState.values()[data.readShort()]);
+                    EnumStationState.values()[stationStateOrdinal]);
         }
     }
 

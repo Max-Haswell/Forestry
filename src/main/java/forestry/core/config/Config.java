@@ -377,11 +377,12 @@ public class Config {
     }
 
     private static void CopyFileToFS(File destination, String resourcePath) {
-        InputStream stream = Config.class.getResourceAsStream(resourcePath);
-        OutputStream outstream;
-        int readBytes;
         byte[] buffer = new byte[4096];
-        try {
+        try (InputStream stream = Config.class.getResourceAsStream(resourcePath)) {
+            if (stream == null) {
+                Log.warning("Could not find default config resource %s", resourcePath);
+                return;
+            }
 
             if (destination.getParentFile() != null) {
                 destination.getParentFile().mkdirs();
@@ -391,9 +392,11 @@ public class Config {
                 return;
             }
 
-            outstream = new FileOutputStream(destination);
-            while ((readBytes = stream.read(buffer)) > 0) {
-                outstream.write(buffer, 0, readBytes);
+            try (OutputStream outstream = new FileOutputStream(destination)) {
+                int readBytes;
+                while ((readBytes = stream.read(buffer)) > 0) {
+                    outstream.write(buffer, 0, readBytes);
+                }
             }
         } catch (Exception ex) {
             Log.logThrowable("Failed to copy default config file", ex);
@@ -404,8 +407,7 @@ public class Config {
 
         Properties prop = new Properties();
 
-        try {
-            InputStream hintStream = Config.class.getResourceAsStream("/config/forestry/hints.properties");
+        try (InputStream hintStream = Config.class.getResourceAsStream("/config/forestry/hints.properties")) {
             prop.load(hintStream);
         } catch (Exception ex) {
             Log.logThrowable("Failed to load forestry hints", ex);

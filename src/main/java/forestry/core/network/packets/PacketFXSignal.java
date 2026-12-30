@@ -85,8 +85,14 @@ public class PacketFXSignal extends PacketCoordinates implements IForestryPacket
     @Override
     public void readData(DataInputStreamForestry data) throws IOException {
         super.readData(data);
-        this.visualFX = VisualFXType.values()[data.readShort()];
-        this.soundFX = SoundFXType.values()[data.readShort()];
+        short visualOrdinal = data.readShort();
+        short soundOrdinal = data.readShort();
+        if (visualOrdinal < 0 || visualOrdinal >= VisualFXType.values().length
+                || soundOrdinal < 0 || soundOrdinal >= SoundFXType.values().length) {
+            throw new IOException("Invalid FX signal ordinals: " + visualOrdinal + ", " + soundOrdinal);
+        }
+        this.visualFX = VisualFXType.values()[visualOrdinal];
+        this.soundFX = SoundFXType.values()[soundOrdinal];
         this.block = GameData.getBlockRegistry().getRaw(data.readUTF());
         this.meta = data.readInt();
     }

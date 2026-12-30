@@ -41,6 +41,10 @@ public class PacketHandler {
 
         try {
             byte packetIdOrdinal = data.readByte();
+            if (packetIdOrdinal < 0 || packetIdOrdinal >= PacketIdServer.VALUES.length) {
+                Log.warning("Received server packet with invalid id %d", packetIdOrdinal);
+                return;
+            }
             PacketIdServer packetId = PacketIdServer.VALUES[packetIdOrdinal];
             IForestryPacketServer packetHandler = packetId.getPacketHandler();
             packetHandler.readData(data);
@@ -57,6 +61,10 @@ public class PacketHandler {
 
         try {
             byte packetIdOrdinal = data.readByte();
+            if (packetIdOrdinal < 0 || packetIdOrdinal >= PacketIdClient.VALUES.length) {
+                Log.warning("Received client packet with invalid id %d", packetIdOrdinal);
+                return;
+            }
             PacketIdClient packetId = PacketIdClient.VALUES[packetIdOrdinal];
             IForestryPacketClient packetHandler = packetId.getPacketHandler();
             packetHandler.readData(data);

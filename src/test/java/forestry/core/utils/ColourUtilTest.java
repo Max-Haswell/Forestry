@@ -38,4 +38,15 @@ class ColourUtilTest {
     void multiplyRGBComponentsByZeroIsBlack() {
         assertEquals(0, ColourUtil.multiplyRGBComponents(0x804020, 0.0f));
     }
+
+    @Test
+    void addRGBComponentsClampsNegativeComponentsAtZero() {
+        assertEquals(0, ColourUtil.addRGBComponents(0x102030, -20, -40, -60));
+        assertEquals(0x002030, ColourUtil.addRGBComponents(0x102030, -20, 0, 0));
+    }
+
+    @Test
+    void multiplyRGBComponentsClampsNegativeFactorAtZero() {
+        assertEquals(0, ColourUtil.multiplyRGBComponents(0x804020, -1.0f));
+    }
 }

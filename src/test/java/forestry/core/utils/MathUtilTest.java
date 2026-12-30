@@ -48,4 +48,39 @@ class MathUtilTest {
     void safeMultiplyByZeroIsZero() {
         assertEquals(0.0f, MathUtil.safeMultiply(Float.MAX_VALUE, 0.0f), 0.0f);
     }
+
+    @Test
+    void safeAddInfiniteResultClampsToFloatRange() {
+        assertEquals(Float.MAX_VALUE, MathUtil.safeAdd(Float.POSITIVE_INFINITY, 1.0f), 0.0f);
+        assertEquals(-Float.MAX_VALUE, MathUtil.safeAdd(Float.NEGATIVE_INFINITY, -1.0f), 0.0f);
+    }
+
+    @Test
+    void safeAddOppositeInfinitiesIsNaN() {
+        assertTrue(Float.isNaN(MathUtil.safeAdd(Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY)));
+    }
+
+    @Test
+    void safeAddNaNIsNaN() {
+        assertTrue(Float.isNaN(MathUtil.safeAdd(Float.NaN, 1.0f)));
+        assertTrue(Float.isNaN(MathUtil.safeAdd(1.0f, Float.NaN)));
+    }
+
+    @Test
+    void safeMultiplyInfiniteClampsToFloatRange() {
+        assertEquals(Float.MAX_VALUE, MathUtil.safeMultiply(Float.POSITIVE_INFINITY, 2.0f), 0.0f);
+        assertEquals(-Float.MAX_VALUE, MathUtil.safeMultiply(Float.POSITIVE_INFINITY, -2.0f), 0.0f);
+        assertEquals(-Float.MAX_VALUE, MathUtil.safeMultiply(Float.NEGATIVE_INFINITY, 2.0f), 0.0f);
+    }
+
+    @Test
+    void safeMultiplyInfiniteByZeroIsNaN() {
+        assertTrue(Float.isNaN(MathUtil.safeMultiply(Float.POSITIVE_INFINITY, 0.0f)));
+    }
+
+    @Test
+    void safeMultiplyNaNIsNaN() {
+        assertTrue(Float.isNaN(MathUtil.safeMultiply(Float.NaN, 2.0f)));
+        assertTrue(Float.isNaN(MathUtil.safeMultiply(2.0f, Float.NaN)));
+    }
 }

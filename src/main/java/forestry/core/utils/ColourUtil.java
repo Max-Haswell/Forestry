@@ -15,9 +15,9 @@ public class ColourUtil {
         g = ((colour & 0xff00) >> 8) + g;
         b = ((colour & 0xff)) + b;
 
-        r = r <= 255 ? r : 255;
-        g = g <= 255 ? g : 255;
-        b = b <= 255 ? b : 255;
+        r = Math.min(255, Math.max(0, r));
+        g = Math.min(255, Math.max(0, g));
+        b = Math.min(255, Math.max(0, b));
 
         return ((r & 0x0ff) << 16) | ((g & 0x0ff) << 8) | (b & 0x0ff);
     }
@@ -27,9 +27,9 @@ public class ColourUtil {
         int g = (int) (((colour & 0xff00) >> 8) * factor);
         int b = (int) (((colour & 0xff)) * factor);
 
-        r = r <= 255 ? r : 255;
-        g = g <= 255 ? g : 255;
-        b = b <= 255 ? b : 255;
+        r = Math.min(255, Math.max(0, r));
+        g = Math.min(255, Math.max(0, g));
+        b = Math.min(255, Math.max(0, b));
 
         return ((r & 0x0ff) << 16) | ((g & 0x0ff) << 8) | (b & 0x0ff);
     }

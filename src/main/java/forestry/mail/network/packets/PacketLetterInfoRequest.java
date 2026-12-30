@@ -43,7 +43,11 @@ public class PacketLetterInfoRequest extends ForestryPacket implements IForestry
     public void readData(DataInputStreamForestry data) throws IOException {
         super.readData(data);
         recipientName = data.readUTF();
-        addressType = EnumAddressee.values()[data.readByte()];
+        byte addressOrdinal = data.readByte();
+        if (addressOrdinal < 0 || addressOrdinal >= EnumAddressee.values().length) {
+            throw new IOException("Invalid addressee ordinal: " + addressOrdinal);
+        }
+        addressType = EnumAddressee.values()[addressOrdinal];
     }
 
     @Override
