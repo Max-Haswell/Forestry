@@ -56,5 +56,17 @@ jobs:
       - name: Setup the workspace
         run: ./gradlew --build-cache --info --stacktrace setupCIWorkspace
 
-      - name: Build and test
-        run: ./gradlew --build-cache --info --stacktrace build
+      - name: Compile main sources
+        run: ./gradlew --build-cache --stacktrace compileJava
+
+      - name: Compile test sources
+        run: ./gradlew --build-cache --stacktrace compileTestJava
+
+      - name: Run tests
+        run: ./gradlew --build-cache --stacktrace test
+
+      - name: Spotless check
+        run: ./gradlew --build-cache --stacktrace spotlessCheck
+
+      - name: Assemble jar
+        run: ./gradlew --build-cache --stacktrace assemble
