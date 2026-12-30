@@ -8,6 +8,10 @@ kept for reference only.
 
 ## [Unreleased]
 
+## [v1] - 2026-12-30
+
+Первый релиз этого форка. Версионирование форка ведётся независимо от апстрима GTNewHorizons/ForestryMC, начиная с `v1`.
+
 ### Added
 
 - First unit tests (`MathUtilTest`, `ColourUtilTest`, `DayMonthTest`) for
