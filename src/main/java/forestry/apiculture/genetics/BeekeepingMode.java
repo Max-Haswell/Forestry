@@ -74,7 +74,7 @@ public class BeekeepingMode implements IBeekeepingMode {
     public int getFinalFertility(IBee queen, World world, int x, int y, int z) {
         int toCreate = queen.getGenome().getFertility();
 
-        if (reducesFertility) {
+        if (reducesFertility && toCreate > 0) {
             toCreate = new Random().nextInt(toCreate);
         }
 

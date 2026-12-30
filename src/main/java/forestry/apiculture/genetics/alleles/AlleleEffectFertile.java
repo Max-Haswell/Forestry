@@ -53,6 +53,9 @@ public class AlleleEffectFertile extends AlleleEffectThrottled {
     }
 
     private static int getRandomOffset(Random random, int centrePos, int offset) {
+        if (offset <= 0) {
+            return centrePos;
+        }
         return centrePos + random.nextInt(offset) - (offset / 2);
     }
 

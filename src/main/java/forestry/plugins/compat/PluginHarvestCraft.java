@@ -399,7 +399,7 @@ public class PluginHarvestCraft extends ForestryPlugin {
                     Farmables.farmables.get(FarmableReference.Orchard.get())
                             .add(new FarmableBasicFruit(genericNetherCropBlock, 7));
 
-                    if (netherCropName == "glowflower") {
+                    if ("glowflower".equals(netherCropName)) {
                         // Add glowflowers to managed and manual crop farms
                         Farmables.farmables.get(FarmableReference.Wheat.get())
                                 .add(new FarmableGenericCrop(genericNetherCropSeed, genericNetherCropBlock, 7));
