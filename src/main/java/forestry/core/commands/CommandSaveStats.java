@@ -31,6 +31,7 @@ import forestry.api.genetics.IBreedingTracker;
 import forestry.core.config.Constants;
 import forestry.core.config.Version;
 import forestry.core.proxy.Proxies;
+import forestry.core.utils.Log;
 import forestry.core.utils.StringUtil;
 
 public final class CommandSaveStats extends SubCommand {
@@ -168,7 +169,7 @@ public final class CommandSaveStats extends SubCommand {
 
         } catch (IOException ex) {
             CommandHelpers.sendLocalizedChatMessage(sender, "for.chat.command.forestry.stats.save.error3");
-            ex.printStackTrace();
+            Log.logThrowable("Failed to save statistics file", ex);
             return;
         }
 

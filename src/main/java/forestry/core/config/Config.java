@@ -396,7 +396,7 @@ public class Config {
                 outstream.write(buffer, 0, readBytes);
             }
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to copy default config file", ex);
         }
     }
 
@@ -408,7 +408,7 @@ public class Config {
             InputStream hintStream = Config.class.getResourceAsStream("/config/forestry/hints.properties");
             prop.load(hintStream);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to load forestry hints", ex);
         }
 
         for (String key : prop.stringPropertyNames()) {

@@ -21,6 +21,7 @@ import cpw.mods.fml.common.network.FMLNetworkEvent.ServerCustomPacketEvent;
 import cpw.mods.fml.common.network.NetworkRegistry;
 import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import forestry.core.proxy.Proxies;
+import forestry.core.utils.Log;
 import io.netty.buffer.ByteBufInputStream;
 
 public class PacketHandler {
@@ -45,7 +46,7 @@ public class PacketHandler {
             packetHandler.readData(data);
             packetHandler.onPacketData(data, player);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to handle incoming server packet", ex);
         }
     }
 
@@ -61,7 +62,7 @@ public class PacketHandler {
             packetHandler.readData(data);
             packetHandler.onPacketData(data, player);
         } catch (Exception ex) {
-            ex.printStackTrace();
+            Log.logThrowable("Failed to handle incoming client packet", ex);
         }
     }
 

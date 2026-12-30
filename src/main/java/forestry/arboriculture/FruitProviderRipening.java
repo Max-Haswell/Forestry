@@ -103,8 +103,6 @@ public class FruitProviderRipening extends FruitProviderNone {
         int g = (colourCallow >> 8 & 255) + (int) (diffG * stage);
         int b = (colourCallow & 255) + (int) (diffB * stage);
 
-        // System.out.println(String.format("Calcultated rgb %s/%s/%s from %s and %s, resulting in %s",
-        // r, g, b, colourCallow, stage, (r & 255) << 16 | (g & 255) << 8 | b & 255));
         return (r & 255) << 16 | (g & 255) << 8 | b & 255;
     }
 }
