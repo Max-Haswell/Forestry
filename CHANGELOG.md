@@ -8,6 +8,25 @@ kept for reference only.
 
 ## [Unreleased]
 
+## [v1.1] - 2026-12-30
+
+Аудит всего кода и исправления найденных дефектов (PR #1).
+
+### Added
+
+- Fork-local CI workflow (`.github/workflows/ci-build.yml`): полная сборка с тестами и Spotless на pull request'ах — reusable-workflow GTNH `build-and-test` на этом форке падает со `startup_failure` ещё до запуска джобов.
+- Включение JUnit Platform для тест-задачи (`useJUnitPlatform()` в `build.gradle`, как в StructureLib) — без этого тесты не обнаруживались и задача падала.
+- Тесты на нефинитные входы `MathUtil`, отрицательный кламп `ColourUtil` и невалидный hex в `FontColour` — всего 28 тестов в 4 классах.
+
+### Fixed
+
+- Утечки файловых дескрипторов: `Config.CopyFileToFS` не закрывал входной и выходной потоки и падал с NPE при отсутствующем ресурсе; `Config.loadHints` не закрывал поток; `CommandSaveStats` закрывал писатель только при успехе. Везде try-with-resources.
+- Сетевые пакеты индексировали массивы невалидированными байтами/шортами (`PacketHandler`, `PacketLetterInfoRequest`, `PacketFXSignal`, `PacketLetterInfoResponse`) — битый или злонамеренный пакет вызывал `ArrayIndexOutOfBoundsException` и стектрейс в лог. Теперь диапазон проверяется: warning и дроп пакета либо `IOException` в `readData`.
+- `MathUtil.safeAdd/safeMultiply` падали с `NumberFormatException` на ±Infinity/NaN (`BigDecimal.valueOf`), достижимо через бесконечный `researchMutationBoostMultiplier` из конфига. Нефинитные входы теперь обрабатываются float-арифметикой с клампом в диапазон float.
+- `ColourUtil` не клампил компоненты снизу — отрицательные значения врапались через `&0xff`. Теперь кламп `[0,255]` в обоих направлениях.
+- `FontColour.get()` падал с `NumberFormatException` на битом hex в пользовательском `colour.properties` (рендер GUI). Теперь warning и дефолтный цвет.
+- `ItemHoneycomb` и `ItemCircuitBoard` индексировали `VALUES[damage]` по NBT-damage стаков — вне диапазона роняли клиент. Теперь фолбэк на `HONEY`/`BASIC`.
+
 ## [v1] - 2026-12-30
 
 Первый релиз этого форка. Версионирование форка ведётся независимо от апстрима GTNewHorizons/ForestryMC, начиная с `v1`.
