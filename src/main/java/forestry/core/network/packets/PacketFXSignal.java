@@ -88,7 +88,8 @@ public class PacketFXSignal extends PacketCoordinates implements IForestryPacket
         short visualOrdinal = data.readShort();
         short soundOrdinal = data.readShort();
         if (visualOrdinal < 0 || visualOrdinal >= VisualFXType.values().length
-                || soundOrdinal < 0 || soundOrdinal >= SoundFXType.values().length) {
+                || soundOrdinal < 0
+                || soundOrdinal >= SoundFXType.values().length) {
             throw new IOException("Invalid FX signal ordinals: " + visualOrdinal + ", " + soundOrdinal);
         }
         this.visualFX = VisualFXType.values()[visualOrdinal];
