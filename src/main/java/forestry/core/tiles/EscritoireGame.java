@@ -73,7 +73,9 @@ public class EscritoireGame implements INBTTagable, IStreamable {
 
         if (nbttagcompound.hasKey("Status")) {
             int statusOrdinal = nbttagcompound.getInteger("Status");
-            status = Status.values()[statusOrdinal];
+            if (statusOrdinal >= 0 && statusOrdinal < Status.values().length) {
+                status = Status.values()[statusOrdinal];
+            }
         }
 
         lastUpdate = System.currentTimeMillis();

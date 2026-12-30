@@ -33,6 +33,9 @@ public enum EnumBeeType implements ISpeciesType {
     }
 
     public static EnumBeeType fromOrdinal(int ordinal) {
+        if (ordinal < 0 || ordinal >= VALUES.length) {
+            return NONE;
+        }
         return VALUES[ordinal];
     }
 }

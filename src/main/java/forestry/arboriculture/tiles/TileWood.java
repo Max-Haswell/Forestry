@@ -66,7 +66,9 @@ public class TileWood extends TileEntity implements IStreamable {
     @Override
     public void readData(DataInputStreamForestry data) throws IOException {
         int ordinal = data.readVarInt();
-        woodType = EnumWoodType.VALUES[ordinal];
+        if (ordinal >= 0 && ordinal < EnumWoodType.VALUES.length) {
+            woodType = EnumWoodType.VALUES[ordinal];
+        }
         worldObj.func_147479_m(xCoord, yCoord, zCoord);
     }
 
@@ -83,7 +85,9 @@ public class TileWood extends TileEntity implements IStreamable {
         super.readFromNBT(nbt);
         if (nbt.hasKey("WT")) {
             int ordinal = nbt.getInteger("WT");
-            woodType = EnumWoodType.VALUES[ordinal];
+            if (ordinal >= 0 && ordinal < EnumWoodType.VALUES.length) {
+                woodType = EnumWoodType.VALUES[ordinal];
+            }
         }
     }
 

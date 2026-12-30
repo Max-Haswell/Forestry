@@ -40,6 +40,9 @@ public enum FarmDirection {
     }
 
     public static FarmDirection fromOrdinal(int ordinal) {
+        if (ordinal < 0 || ordinal >= VALUES.length) {
+            return NORTH;
+        }
         return VALUES[ordinal];
     }
 }

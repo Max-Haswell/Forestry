@@ -129,6 +129,9 @@ public class DataInputStreamForestry extends DataInputStream {
         } else {
             ordinal = readVarInt();
         }
+        if (ordinal < 0 || ordinal >= enumValues.length) {
+            return enumValues[0];
+        }
         return enumValues[ordinal];
     }
 

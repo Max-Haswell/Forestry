@@ -134,7 +134,9 @@ public class EscritoireGameToken implements INBTTagable, IStreamable {
     public void readFromNBT(NBTTagCompound nbttagcompound) {
         if (nbttagcompound.hasKey("state")) {
             int stateOrdinal = nbttagcompound.getInteger("state");
-            state = State.values()[stateOrdinal];
+            if (stateOrdinal >= 0 && stateOrdinal < State.values().length) {
+                state = State.values()[stateOrdinal];
+            }
         }
 
         if (nbttagcompound.hasKey("tokenStack")) {

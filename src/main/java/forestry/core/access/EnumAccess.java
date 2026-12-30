@@ -31,6 +31,9 @@ public enum EnumAccess {
     }
 
     public static EnumAccess fromOrdinal(int ordinal) {
+        if (ordinal < 0 || ordinal >= VALUES.length) {
+            return SHARED;
+        }
         return VALUES[ordinal];
     }
 }

@@ -59,7 +59,7 @@ public class EscritoireGameBoard implements INBTTagable, IStreamable {
     }
 
     public EscritoireGameToken getToken(int index) {
-        if (index >= tokenCount) {
+        if (index < 0 || index >= tokenCount) {
             return null;
         }
         return gameTokens.get(index);

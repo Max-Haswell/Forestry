@@ -233,7 +233,12 @@ public class ItemResearchNote extends ItemForestry {
                 } else {
                     this.researcher = null;
                 }
-                this.type = EnumNoteType.VALUES[compound.getByte("TYP")];
+                byte typeOrdinal = compound.getByte("TYP");
+                if (typeOrdinal >= 0 && typeOrdinal < EnumNoteType.VALUES.length) {
+                    this.type = EnumNoteType.VALUES[typeOrdinal];
+                } else {
+                    this.type = EnumNoteType.NONE;
+                }
                 this.inner = compound.getCompoundTag("INN");
             } else {
                 this.type = EnumNoteType.NONE;

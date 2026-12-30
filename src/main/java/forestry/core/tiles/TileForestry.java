@@ -140,7 +140,12 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
         accessHandler.readFromNBT(data);
 
         if (data.hasKey("Orientation")) {
-            orientation = ForgeDirection.values()[data.getInteger("Orientation")];
+            int orientationOrdinal = data.getInteger("Orientation");
+            if (orientationOrdinal >= 0 && orientationOrdinal < ForgeDirection.values().length) {
+                orientation = ForgeDirection.values()[orientationOrdinal];
+            } else {
+                orientation = ForgeDirection.WEST;
+            }
         } else {
             orientation = ForgeDirection.WEST;
         }
