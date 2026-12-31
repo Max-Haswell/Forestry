@@ -233,11 +233,23 @@ public abstract class Genome implements IGenome {
 
         // handle old saves that have missing chromosomes
         IChromosome speciesChromosome = chromosomes[speciesRoot.getKaryotypeKey().ordinal()];
+        IAlleleSpecies species = null;
         if (speciesChromosome != null) {
-            IAlleleSpecies species = (IAlleleSpecies) speciesChromosome.getActiveAllele();
+            species = (IAlleleSpecies) speciesChromosome.getActiveAllele();
+        }
+        if (species != null) {
             IAllele[] template = speciesRoot.getTemplate(species.getUID());
             for (int i = 0; i < chromosomes.length; i++) {
                 IAllele allele = template[i];
+                if ((chromosomes[i] == null) && (allele != null)) {
+                    chromosomes[i] = new Chromosome(allele);
+                }
+            }
+        } else {
+            // No usable species chromosome (corrupted or very old NBT): fall back to the
+            // root's default template so that no chromosome stays null.
+            for (int i = 0; i < chromosomes.length; i++) {
+                IAllele allele = defaultTemplate[i];
                 if ((chromosomes[i] == null) && (allele != null)) {
                     chromosomes[i] = new Chromosome(allele);
                 }
