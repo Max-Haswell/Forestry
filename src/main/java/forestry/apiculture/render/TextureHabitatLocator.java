@@ -95,6 +95,10 @@ public class TextureHabitatLocator extends TextureAtlasSprite {
         this.angleDelta *= 0.8D;
         this.currentAngle += this.angleDelta;
 
+        if (this.framesTextureData.isEmpty()) {
+            return;
+        }
+
         int i = (int) ((this.currentAngle / (Math.PI * 2D) + 1.0d) * this.framesTextureData.size())
                 % this.framesTextureData.size();
         while (i < 0) {

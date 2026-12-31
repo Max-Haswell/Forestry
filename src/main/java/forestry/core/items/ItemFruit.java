@@ -114,7 +114,7 @@ public class ItemFruit extends ItemForestryFood {
     @Override
     public String getUnlocalizedName(ItemStack stack) {
         if (stack.getItemDamage() < 0 || stack.getItemDamage() >= EnumFruit.VALUES.length) {
-            return null;
+            return super.getUnlocalizedName(stack);
         }
 
         return super.getUnlocalizedName(stack) + "."
