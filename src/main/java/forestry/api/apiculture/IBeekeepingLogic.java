@@ -32,8 +32,8 @@ public interface IBeekeepingLogic extends INBTTagable {
     /* CLIENT */
 
     /**
-     * Call this when the housing comes into view of the client. (i.e. when the housing is loaded on the server
-     * and ticked for the first time, or when its active state changes)
+     * Call this when the housing comes into view of the client. (i.e. when the housing is loaded on the server and
+     * ticked for the first time, or when its active state changes)
      */
     void syncToClient();
 
