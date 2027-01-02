@@ -79,6 +79,11 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
     public void validate() {
         tileCache.purge();
         super.validate();
+        if (worldObj != null && !worldObj.isRemote) {
+            // Send the streamed state to clients on the first server tick after loading.
+            // By then the chunk data packet has already reached tracking players.
+            needsInitialSync = true;
+        }
     }
 
     public void rotateAfterPlacement(EntityPlayer player, int side) {
@@ -104,16 +109,6 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
             return true;
         }
         return false;
-    }
-
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (!worldObj.isRemote) {
-            // Send the streamed state to clients on the first server tick after loading.
-            // By then the chunk data packet has already reached tracking players.
-            needsInitialSync = true;
-        }
     }
 
     // / UPDATING
@@ -172,7 +167,7 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
 
     // No getDescriptionPacket() override on purpose: the initial client sync is covered by the chunk NBT
     // (every streamed field is also saved) plus the one-shot sendNetworkUpdate() on the first server tick
-    // after loading (see onLoad). Returning a custom PacketTileStream packet here triggered false-positive
+    // after loading (see validate). Returning a custom PacketTileStream packet here triggered false-positive
     // "declares getDescriptionPacket() but never sent one" warnings from Angelica's AwaitingDescriptor
     // diagnostic, which only observes vanilla S35 packets on the client.
 

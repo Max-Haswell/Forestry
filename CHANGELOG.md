@@ -14,7 +14,7 @@ kept for reference only.
 
 ### Fixed
 
-- `TileForestry` и `TileBeeHousingBase` больше не переопределяют `getDescriptionPacket()` кастомным пакетом `PacketTileStream`: диагностика `AwaitingDescriptor` в Angelica отслеживает только ванильные S35-пакеты, поэтому пакеты Forestry она «не видела» и ложно предупреждала («declares getDescriptionPacket() but never sent one») при загрузке чанков с `TileApiary`/`TileEscritoire` — и всех остальных тайлов на `TileForestry`. Начальная синхронизация с клиентом сохранена другим путём: все стрим-поля также пишутся в NBT чанка и восстанавливаются на клиенте оттуда, а стрим-состояние и состояние пчёл дополнительно один раз отправляются на первом серверном тике после загрузки тайла (`onLoad` → `sendNetworkUpdate()`, первый `updateServerSide` → `beeLogic.syncToClient()`), когда пакет данных чанка уже дошёл до игроков. Рантайм-обновления не изменились.
+- `TileForestry` и `TileBeeHousingBase` больше не переопределяют `getDescriptionPacket()` кастомным пакетом `PacketTileStream`: диагностика `AwaitingDescriptor` в Angelica отслеживает только ванильные S35-пакеты, поэтому пакеты Forestry она «не видела» и ложно предупреждала («declares getDescriptionPacket() but never sent one») при загрузке чанков с `TileApiary`/`TileEscritoire` — и всех остальных тайлов на `TileForestry`. Начальная синхронизация с клиентом сохранена другим путём: все стрим-поля также пишутся в NBT чанка и восстанавливаются на клиенте оттуда, а стрим-состояние и состояние пчёл дополнительно один раз отправляются на первом серверном тике после загрузки тайла (`validate()` → `sendNetworkUpdate()`, первый `updateServerSide` → `beeLogic.syncToClient()`), когда пакет данных чанка уже дошёл до игроков. Рантайм-обновления не изменились.
 
 ## [v6] - 2026-12-30
 
