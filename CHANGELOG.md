@@ -8,7 +8,7 @@ kept for reference only.
 
 ## [Unreleased]
 
-## [6.0.0] - 2026-12-30
+## [v6] - 2026-12-30
 
 Порт фикса апстрима GTNewHorizons ForestryMC 4.12.7.
 
