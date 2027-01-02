@@ -9,8 +9,8 @@ plugins {
 // from the git tag: tags stay in the v<N> scheme (e.g. v6) and release files are
 // named Forestry-v6*.jar, while the version inside the mod is proper semver.
 // Bump this value together with each release tag (e.g. '6.1.0', '7.0.0').
-version = '6.0.0'
-project.ext.modVersion = '6.0.0'
+version = '7.0.0'
+project.ext.modVersion = '7.0.0'
 
 test {
     useJUnitPlatform()
