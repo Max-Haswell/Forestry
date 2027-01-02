@@ -17,7 +17,6 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.Packet;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
@@ -59,6 +58,7 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
 
     private int tickCount = rand.nextInt(256);
     private boolean needsNetworkUpdate = false;
+    private boolean needsInitialSync = false;
     private ForgeDirection orientation = ForgeDirection.WEST;
 
     protected AdjacentTileCache getTileCache() {
@@ -106,6 +106,16 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
         return false;
     }
 
+    @Override
+    public void onLoad() {
+        super.onLoad();
+        if (!worldObj.isRemote) {
+            // Send the streamed state to clients on the first server tick after loading.
+            // By then the chunk data packet has already reached tracking players.
+            needsInitialSync = true;
+        }
+    }
+
     // / UPDATING
     @Override
     public final void updateEntity() {
@@ -117,8 +127,9 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
             updateClientSide();
         }
 
-        if (needsNetworkUpdate) {
+        if (needsNetworkUpdate || needsInitialSync) {
             needsNetworkUpdate = false;
+            needsInitialSync = false;
             sendNetworkUpdate();
         }
     }
@@ -159,11 +170,11 @@ public abstract class TileForestry extends TileEntity implements IStreamable, IE
         data.setInteger("Orientation", orientation.ordinal());
     }
 
-    @Override
-    public Packet getDescriptionPacket() {
-        PacketTileStream packet = new PacketTileStream(this);
-        return packet.getPacket();
-    }
+    // No getDescriptionPacket() override on purpose: the initial client sync is covered by the chunk NBT
+    // (every streamed field is also saved) plus the one-shot sendNetworkUpdate() on the first server tick
+    // after loading (see onLoad). Returning a custom PacketTileStream packet here triggered false-positive
+    // "declares getDescriptionPacket() but never sent one" warnings from Angelica's AwaitingDescriptor
+    // diagnostic, which only observes vanilla S35 packets on the client.
 
     /* INetworkedEntity */
     protected final void sendNetworkUpdate() {

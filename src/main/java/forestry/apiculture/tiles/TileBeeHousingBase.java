@@ -11,7 +11,6 @@ package forestry.apiculture.tiles;
 import java.io.IOException;
 
 import net.minecraft.nbt.NBTTagCompound;
-import net.minecraft.network.Packet;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -35,6 +34,7 @@ public abstract class TileBeeHousingBase extends TileBase
         implements IBeeHousing, IClimatised, IGuiBeeHousingInventory, IStreamableGui {
 
     private final IBeekeepingLogic beeLogic;
+    private boolean beeLogicSynced = false;
 
     // CLIENT
     private int breedingProgressPercent = 0;
@@ -62,11 +62,10 @@ public abstract class TileBeeHousingBase extends TileBase
         beeLogic.readFromNBT(nbttagcompound);
     }
 
-    @Override
-    public Packet getDescriptionPacket() {
-        beeLogic.syncToClient();
-        return super.getDescriptionPacket();
-    }
+    // No getDescriptionPacket() override on purpose: the bee logic state (active flag, queen) is restored
+    // on the client from the chunk NBT and re-pushed by syncToClient() on the first server tick after
+    // loading (see updateServerSide). Declaring getDescriptionPacket() here triggered false-positive
+    // "declares getDescriptionPacket() but never sent one" warnings from Angelica's AwaitingDescriptor.
 
     /* ICLIMATISED */
     @Override
@@ -118,6 +117,10 @@ public abstract class TileBeeHousingBase extends TileBase
 
     @Override
     public void updateServerSide() {
+        if (!beeLogicSynced) {
+            beeLogicSynced = true;
+            beeLogic.syncToClient();
+        }
         if (beeLogic.canWork()) {
             beeLogic.doWork();
         }
